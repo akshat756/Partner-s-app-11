@@ -6431,7 +6431,10 @@ if (BOARD) {
 /* ===== Mobile build: S button + screen picker (replaces the desktop flow board and the jump bar) ===== */
 .outside{display:none!important}
 @media (max-width:520px),(hover:none) and (pointer:coarse){html,body,.stage{height:100dvh!important}}
-.sbtn{position:absolute;left:12px;bottom:100px;z-index:58;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:var(--primary);color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+.sbtn{position:absolute;left:10px;top:600px;z-index:58;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:var(--primary);color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:left .25s cubic-bezier(.2,.8,.2,1),top .25s cubic-bezier(.2,.8,.2,1),opacity .3s,transform .15s}
+.sbtn.dragging{transition:none;transform:scale(1.12);cursor:grabbing;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.sbtn.idle{opacity:.55}
+.sbtn.on{z-index:60}
 .sbtn:focus-visible{outline:3px solid #1967d2;outline-offset:2px}
 .sbtn.on{background:#fff;color:var(--primary);border-color:var(--primary)}
 .spick{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:59;background:#fff;border:1px solid #8f8f8f;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden}
@@ -6473,13 +6476,60 @@ if (BOARD) {
   const btn = document.getElementById('sBtn'), pick = document.getElementById('sPick'), list = document.getElementById('sList');
 
   /* keep the S button just above whatever bar sits at the bottom of the current screen */
-  function place() {
-    const ph = phone.getBoundingClientRect(), sc = (typeof SCALE === 'number' && SCALE) || 1;
-    let top = ph.bottom;
+  /* floating S: drag it anywhere, it snaps to the nearest side and remembers where you left it */
+  const POS_KEY = 'lali_sbtn_pos_v1';
+  let pos = null; try { pos = JSON.parse(localStorage.getItem(POS_KEY)); } catch (e) {}
+  const scl = () => (typeof SCALE === 'number' && SCALE) || 1;
+  function barTop() {   /* top of the bottom bar on this screen, in phone pixels from the phone's top */
+    const ph = phone.getBoundingClientRect(); let top = ph.bottom;
     document.querySelectorAll('#app .foot, #app .nav, #app .livebar').forEach(el => { const r = el.getBoundingClientRect(); if (r.height && r.top < top) top = r.top; });
-    btn.style.bottom = Math.round((ph.bottom - top) / sc + 12) + 'px';
-    pick.style.bottom = Math.round((ph.bottom - top) / sc + 66) + 'px';
+    return (top - ph.top) / scl();
   }
+  function place() {
+    if (btn.classList.contains('dragging')) return;
+    const H = phone.clientHeight, W = phone.clientWidth, bt = barTop(), size = 44;
+    pick.style.bottom = Math.round(H - bt + 66) + 'px';
+    let y, side;
+    if (pos) { y = pos.y * H; side = pos.side; } else { y = bt - size - 12; side = 'left'; }
+    y = Math.max(70, Math.min(bt - size - 10, y));
+    btn.style.top = Math.round(y) + 'px'; btn.style.bottom = 'auto';
+    btn.style.left = side === 'left' ? '10px' : (W - size - 10) + 'px';
+  }
+  let idleT = null;
+  const wake = () => { btn.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (!pick.classList.contains('on')) btn.classList.add('idle'); }, 3000); };
+  {
+    let down = false, moved = false, sx = 0, sy = 0, bx = 0, by = 0, id = null;
+    btn.addEventListener('pointerdown', e => {
+      down = true; moved = false; id = e.pointerId; sx = e.clientX; sy = e.clientY;
+      bx = btn.offsetLeft; by = btn.offsetTop; wake();
+      try { btn.setPointerCapture(id); } catch (er) {}
+      e.preventDefault();
+    });
+    btn.addEventListener('pointermove', e => {
+      if (!down || e.pointerId !== id) return;
+      const dx = (e.clientX - sx) / scl(), dy = (e.clientY - sy) / scl();
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      if (!moved) { moved = true; btn.classList.add('dragging'); if (pick.classList.contains('on')) show(false); }
+      const W = phone.clientWidth, H = phone.clientHeight;
+      btn.style.left = Math.max(4, Math.min(W - 48, bx + dx)) + 'px';
+      btn.style.top = Math.max(4, Math.min(H - 48, by + dy)) + 'px';
+    });
+    const up = e => {
+      if (!down) return; down = false;
+      try { btn.releasePointerCapture(id); } catch (er) {}
+      if (!moved) { show(!pick.classList.contains('on')); return; }
+      btn.classList.remove('dragging');
+      const W = phone.clientWidth, H = phone.clientHeight;
+      pos = { side: btn.offsetLeft + 22 < W / 2 ? 'left' : 'right', y: btn.offsetTop / H };
+      try { localStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch (er) {}
+      place(); wake();
+    };
+    btn.addEventListener('pointerup', up); btn.addEventListener('pointercancel', up);
+    btn.addEventListener('click', e => { if (e.detail === 0 && !e.pointerType) { e.stopPropagation(); show(!pick.classList.contains('on')); } });   /* screen readers and scripted clicks */
+    btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(!pick.classList.contains('on')); } });
+    wake();
+  }
+
 
   /* phone mode: colour the notch / status-bar strip and the browser bar to match the top of the current screen, so no white band shows */
   const PHONE_MQ = matchMedia('(max-width:520px), (hover:none) and (pointer:coarse)');
@@ -6555,7 +6605,6 @@ if (BOARD) {
   }
 
   document.getElementById('sQ').addEventListener('input', draw);
-  btn.addEventListener('click', e => { e.stopPropagation(); show(!pick.classList.contains('on')); });
   list.addEventListener('click', e => {
     const g = e.target.closest('[data-go]'); if (!g) return;
     const [fid, i] = g.dataset.go.split(':'), f = F.find(x => x.id === fid), sc = f.screens[+i];
