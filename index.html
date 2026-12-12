@@ -92,7 +92,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .progress i{display:block;height:100%;background:var(--primary);transition:width .35s ease}
 
 /* Layout */
-.content{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 28px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.content{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
 .content::-webkit-scrollbar{display:none}
 .content>*{flex-shrink:0}
 .foot{flex:0 0 auto;padding:12px 16px 18px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:10px}
@@ -569,7 +569,7 @@ label.fl{font-size:12px;color:var(--muted);display:block;margin:10px 0 5px;font-
 .retr1 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .retrow .xs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty.sm{padding:12px}
-.calsheet{padding:0 0 14px;max-height:92%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.calsheet{padding:0 0 14px;max-height:92%;overflow-y:auto;overscroll-behavior:contain}
 .calsheethead{position:sticky;top:0;z-index:4;background:var(--surface);display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line);border-radius:24px 24px 0 0}
 .calsheet .calbox{height:auto;max-height:none;overflow:visible;border:0;border-radius:0;box-shadow:none}
 .calsheet .calhead{display:none}
@@ -762,7 +762,7 @@ button.stat{font:inherit;color:inherit;cursor:pointer}button.stat svg{color:var(
 #app.ob .brandbar span{font-size:12px;color:var(--muted)}
 #app.ob .progress{height:3px;background:var(--line);flex:0 0 auto}
 #app.ob .progress i{display:block;height:100%;background:var(--primary);transition:width .35s ease}
-#app.ob .content{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 28px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+#app.ob .content{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
 #app.ob .content::-webkit-scrollbar{display:none}
 #app.ob .content>*{flex-shrink:0}
 #app.ob .foot{flex:0 0 auto;padding:12px 16px 18px;background:var(--surface);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
@@ -1895,7 +1895,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(133,0,57,.35);out
 .odcrow b{font-weight:700}
 .odcgo{width:28px;height:28px;border-radius:50%;background:#f8e9ee;color:var(--primary);display:flex;align-items:center;justify-content:center}
 .odcgo svg{width:15px;height:15px}
-.odcsheet{overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.odcsheet::-webkit-scrollbar{display:none}
+.odcsheet{overflow-y:auto;scrollbar-width:none}.odcsheet::-webkit-scrollbar{display:none}
 .odch{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
 .odckv .kv{padding:7px 0;font-size:13px}.odckv .kv>b{font-weight:600}
 .odci{display:flex;gap:14px;align-items:center}
@@ -1951,18 +1951,58 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(133,0,57,.35);out
 .topbar:has(.emgwrap) .tt{min-width:64px}
 .retcust .rcid{flex:0 0 auto}
 .retcust b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rc-call{border:0;font:inherit;cursor:pointer;color:var(--primary);font-weight:700}
+.rc-call{border:0;font:inherit;cursor:pointer;color:var(--primary);font-weight:700}.qccard .prow.pkrow{position:relative}.pkrow:has(> .pkrepb) .pkname{padding-right:86px}.pkrepb{position:absolute;top:12px;right:0;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:9px;border:1.5px solid #efc3bd;background:#fff;color:var(--bad);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.pkrepb svg{width:14px;height:14px}
+.pkrprod{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:12px}.pkrprod .pkrn{display:block}
+.pkopts{display:flex;flex-direction:column;gap:8px}.pkopt{display:flex;align-items:center;gap:12px;width:100%;height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:15px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}
+.pkopt.on{border-color:var(--primary);background:#fbf3f6}.pkradio{width:20px;height:20px;border-radius:50%;border:2px solid #c9c9c9;flex:0 0 auto;position:relative}.pkopt.on .pkradio{border-color:var(--primary)}.pkopt.on .pkradio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--primary)}
+.pkrsheet .btn.full{margin-top:16px}.pkneedmsg{display:flex;align-items:center;gap:7px;background:var(--badbg);color:var(--bad);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700}.pkneedmsg svg{width:16px;height:16px}
+/* 12 Dec (person): uniform colours, no pink fills on Task details / Pick items (neutral cream #f3f1e5, white cards) */
+.tbox.tbuy{background:#fff;border-color:var(--line)}.tbox.tbuy .card.tcard,.tbox.tbuy .pcard{background:#fbfaf8}
+.qcmini{background:#fff;border-color:var(--line)}.qcmini>div+div{border-left-color:var(--line)}
+.pkbrand,.pkrt,.odcimg.nf,.odcgo,.plearn,.pkrtag,.pkrpill{background:#f3f1e5}
+.pkb.on{background:#f3f1e5;border-color:#e4e4e4}
+.card.todo{border-color:var(--line)}
+
+.pkunq{font-size:15px;color:var(--ink2);margin:-4px 0 14px}.pkrsheet .pkuncancel{margin-top:10px}
+.pcard2 .pkskipl{margin-top:8px}.pcard2 .pkswap{margin-top:8px}.pcard2.tdswopen{flex-wrap:wrap}.tdswafter{flex:0 0 100%;padding-left:88px}.tdswb{margin-top:0}.tdswb .pimg,.tdswb .odcimg{width:44px;height:44px}
+
+.retcard.rc2{padding:14px 14px 14px 12px;border-radius:20px}.rc2 .rc-top{gap:12px}.rc2 .rc-ic{width:48px;height:48px;border-radius:14px}.rc2 .rc-ic svg{width:28px;height:28px}
+.rc2 .rc-t{font-size:18px;font-weight:800;color:var(--primary)}.rc2 .rc-s{font-size:13px;margin-top:3px}
+.rcnav{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(133,0,57,.12)}.rcnav svg{width:20px;height:20px;stroke:#fff}
+
+.tbox.tone .tbh2{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+
+.pkrepb{height:auto!important;padding:2px 0!important;border:0!important;background:none!important;border-radius:0!important;color:var(--ink)!important;font-size:14.5px!important;font-weight:800!important;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;top:12px!important}
+.pkrow:has(> .pkrepb) .pkname{padding-right:64px}
+
+.trcard{padding:0;overflow:hidden}.trad{display:flex;align-items:flex-start;gap:12px;padding:14px 14px 14px}
+.tric{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:#f3f1e5;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.trl{font-size:12.5px;color:var(--muted)}.trv{font-size:15px;font-weight:800;color:var(--ink);line-height:1.3;margin-top:2px}
+.trcopy{flex:0 0 auto;align-self:center;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;color:var(--ink);background:#fff}
+.mapcard.trmap{height:150px;border:0;border-radius:0;border-top:1px solid var(--line);background-color:#eceeec;
+  background-image:linear-gradient(90deg,transparent 18%,#cfe6cf 18%,#cfe6cf 27%,transparent 27%),linear-gradient(#fff 2px,transparent 2px),linear-gradient(90deg,#fff 2px,transparent 2px),linear-gradient(32deg,transparent 47%,#fff 47%,#fff 53%,transparent 53%),linear-gradient(-58deg,transparent 47%,#fff 47%,#fff 53%,transparent 53%);
+  background-size:120px 60px,26px 26px,26px 26px,100% 100%,100% 100%;background-position:30px 20px,0 0,0 0,0 0,0 0;background-repeat:no-repeat,repeat,repeat,no-repeat,no-repeat}
+.trcard .trnav{border-radius:0;margin:0;min-height:52px}
+
+/* 12 Dec 11:13 PM (person): sliders shorter in LENGTH (not height): 78% wide, centred */
+.foot{justify-content:center}.foot>.slider,.foot .slider{width:78%!important;flex:0 0 78%!important;margin:0 auto}
 /* slide-to-confirm: drag anywhere on the bar */
 .slider{touch-action:none;cursor:grab;outline:none}
 .slider:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--primary)}
 .slider:active{cursor:grabbing}
-.slider .knob{pointer-events:none;will-change:transform}
+.slider .knob{pointer-events:none}
 .slider .lbl{transition:opacity .15s}
 .slider.disabled{cursor:not-allowed}
 .slider.sldone .lbl{opacity:0!important}
 .sltip{position:absolute;left:64px;right:16px;bottom:calc(100% + 8px);background:#171717;color:#fff;font-size:12.5px;font-weight:600;line-height:1.35;text-align:center;padding:9px 12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:5}
 .sltip.show{opacity:1;transform:none}
 .foot,.footcol{position:relative}
+
+/* shorter slide bars */
+.slider{width:min(300px,84%)!important;height:52px!important;margin:0 auto;flex:0 0 auto!important;align-self:center}
+.slider .knob{width:42px!important;height:42px!important;top:5px!important;left:5px!important}
+.slider .lbl{padding-left:40px!important;font-size:13.5px!important}
+.foot:has(> .slider){justify-content:center}
 </style>
 </head>
 <body>
@@ -2107,7 +2147,7 @@ const SKU = {
   B5: { brand: "Kiehl's", name: 'Creme de Corps', variant: '250 ml', cat: 'Body care', price: 3000, stock: 4 }
 };
 const stockOf = k => SKU[k].stock == null ? 6 : SKU[k].stock;
-const CAT_BG = { 'Fragrance': '#f3f1e5', 'Hair care': '#eaeaea', 'Makeup': '#f4e4ea', 'Body care': '#e8e6ee' };
+const CAT_BG = { 'Fragrance': '#f3f1e5', 'Hair care': '#f3f1e5', 'Makeup': '#f3f1e5', 'Body care': '#f3f1e5', 'Skin care': '#f3f1e5' }; /* 12 Dec: one neutral tile colour, no pink */
 const KIT = [{ id: 'K1', name: 'Hygiene kit', qty: 'Disposable applicators, wipes, mirror' }];
 
 const CANCEL_GROUPS = [
@@ -3606,13 +3646,18 @@ function orderDetailsSheet(m) {
       return `<div class="odci${pS ? ' odcoff' : ''}${on ? ' pkswopen' : ''}">${img(i.sku)}<div class="grow"><div class="odcn">${esc(s.brand)} ${esc(s.name)}</div><div class="odcchips"><span>Qty: ${i.sealed || 1}</span>${sh ? `<span>${esc(sh)}</span>` : ''}${sz ? `<span>${esc(sz)}</span>` : ''}${pS ? '<span class="odcno">Proceed without product</span>' : tS ? '<span class="odcno">Proceed without tester</span>' : ''}</div>${fr ? `<div class="pkswap"><button class="pkswt pksbtn" data-act="swOpen" data-sku="odc:${i.sku}" aria-expanded="${!!on}">${ic('return', 's')} Swapped<span style="display:inline-flex;transform:rotate(${on ? 270 : 90}deg)">${ic('chev', 's')}</span></button></div>` : ''}</div></div>${on ? `<div class="odcswafter"><div class="pkswb">${img(i.swapFrom)}<div class="grow"><div class="xs muted">Swapped product</div><div class="small b">${esc(fr.brand)} ${esc(fr.name)}</div><div class="xs muted">${esc((fr.variant || '').replace(/ – /g, ' · '))}</div></div></div></div>` : ''}`; }).join('')}</div>
   </div></div>`;
 }
-function prodCard(i, k, tid) {
+function prodCard(i, k, tid, t) {
   const s = SKU[i.sku], im = PIMG[s.brand + '|' + s.name];
-  return `<div class="pcard plink pcard2" role="button" tabindex="0" data-act="learnFromTask" data-id="${tid}" data-v="${k}" aria-label="Learn about ${esc(s.brand)} ${esc(s.name)}"><div class="pimg ${im ? '' : 'nf'}" ${im ? `style="background-image:url(${im})"` : ''}>${im ? '' : thumb(i.sku, true)}</div>
+  const tN = t && partSt(t, i.sku, 'tester') === 'na', pN = t && partSt(t, i.sku, 'sealed') === 'na';
+  const skip = tN || pN ? `<div class="pkskipl">${ic('check', 's')}<div><div>Proceed without ${tN && pN ? 'this item' : tN ? 'the tester' : 'the product'}</div><div class="pkskips">Confirmed by La&amp;Li</div></div></div>` : '';
+  const fr = i.swapFrom && SKU[i.swapFrom], on = fr && (ui.swOpen || {})['td:' + i.sku];
+  const sw = fr ? `<div class="pkswap"><button class="pkswt pksbtn" data-act="swOpen" data-sku="td:${i.sku}" aria-expanded="${!!on}">${ic('return', 's')} Swapped<span style="display:inline-flex;transform:rotate(${on ? 270 : 90}deg)">${ic('chev', 's')}</span></button></div>` : '';
+  const swB = on ? `<div class="tdswafter"><div class="pkswb tdswb">${(im2 => im2 ? `<div class="odcimg" style="background-image:url(${im2})"></div>` : `<div class="odcimg nf">${esc(initials(fr.brand))}</div>`)(PIMG[fr.brand + '|' + fr.name])}<div class="grow"><div class="xs muted">Swapped product</div><div class="small b">${esc(fr.brand)} ${esc(fr.name)}</div><div class="xs muted">${esc((fr.variant || '').replace(/ – /g, ' · '))}</div></div></div></div>` : '';
+  return `<div class="pcard plink pcard2${on ? ' tdswopen' : ''}" role="button" tabindex="0" data-act="learnFromTask" data-id="${tid}" data-v="${k}" aria-label="Learn about ${esc(s.brand)} ${esc(s.name)}"><div class="pimg ${im ? '' : 'nf'}" ${im ? `style="background-image:url(${im})"` : ''}>${im ? '' : thumb(i.sku, true)}</div>
     <div class="pmid"><div class="pb">${esc(s.brand)}</div><div class="pn">${esc(s.name)}</div>${s.variant ? `<div class="pv">${esc(s.variant)}</div>` : ''}
       ${(L => L.length > 1 ? shadePills(orderedShade(i.sku), 'sm') : '')(shadesOf(i.sku).list)}
-      ${extraTag(i) || shadesOf(i.sku).list.length > 1 ? `<div class="ppills">${shadesOf(i.sku).list.length > 1 ? `<span class="tag shades">${shadesOf(i.sku).list.length} shades to carry</span>` : ''}${extraTag(i)}</div>` : ''}</div>
-    <div class="pright">${(() => { const r = lnReadN(i.sku); return r === 4 ? `<span class="plearn done">${ic('check', 's')}Learnt</span>` : `<span class="plearn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"/></svg>Learn</span>`; })()}</div></div>`;
+      ${extraTag(i) || shadesOf(i.sku).list.length > 1 ? `<div class="ppills">${shadesOf(i.sku).list.length > 1 ? `<span class="tag shades">${shadesOf(i.sku).list.length} shades to carry</span>` : ''}${extraTag(i)}</div>` : ''}${skip}${sw}</div>
+    <div class="pright">${(() => { const r = lnReadN(i.sku); return r === 4 ? `<span class="plearn done">${ic('check', 's')}Learnt</span>` : `<span class="plearn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"/></svg>Learn</span>`; })()}</div>${swB}</div>`;
 }
 function prodRow(i) {
   const s = SKU[i.sku];
@@ -3641,7 +3686,7 @@ function details(t) {
     ${cancelBanner(t)}
     ${profile}
     <div class="prhead"><span>Products to carry</span><span class="prcount">${(n => `${n} item${n === 1 ? '' : 's'}`)(t.items.reduce((c, i) => c + Math.max(1, shadesOf(i.sku).list.length), 0))}</span></div>
-    ${grpBoxes(t, t.items, i => prodCard(i, t.items.indexOf(i), t.id))}
+    ${grpBoxes(t, t.items, i => prodCard(i, t.items.indexOf(i), t.id, t))}
     ${orderDetailsCard(t)}
     ${callLink(t)}
     ${p_cancelLink(t)}`;
@@ -3742,11 +3787,46 @@ function pkRepSheet(m) {
     <button class="btn full" data-act="pkRepSubmit" ${n ? '' : 'disabled'}>Report</button>
   </div></div>`;
 }
+/* 12 Dec late: each row has its own Report button (replaces the Verify-your-products sheet on slide) */
+function pkRowOpts(t, m) {
+  const p = t.p, tst = p.tst || {};
+  if (m.kit) return (!p.checks[m.id] && !(p.kitNA || {})[m.id] && !pkRep(p, m.id + ':p')) ? [{ v: 'p', l: 'Kit missing' }] : [];
+  const i = m.i; if (!i || fullyNA(t, i)) return [];
+  const tO = i.tester && partSt(t, i.sku, 'tester') !== 'na' && !tst[m.id] && !pkRep(p, m.id + ':t');
+  const pO = partSt(t, i.sku, 'sealed') !== 'na' && !p.checks[m.id] && !pkRep(p, m.id + ':p');
+  return [tO && { v: 't', l: 'Tester missing' }, pO && { v: 'p', l: 'Sealed product missing' }, tO && pO && { v: 'b', l: 'Both missing' }].filter(Boolean);
+}
+const pkRepBtn = (t, m) => pkRowOpts(t, m).length ? `<button class="pkrepb" data-act="pkRowRep" data-id="${m.id}">Report</button>` : '';
+function pkUnrepSheet(md) {
+  const t = T(), m = manifest(t).find(x => x.id === md.id); if (!m) return '';
+  const sub = m.kit ? m.sub : (SKU[m.i.sku].variant || '').replace(/ – /g, ' · ');
+  const tile = m.kit ? `<span class="pkrt kit">${ic('bag', 's')}</span>` : `<span class="pkrt">${esc(initials(SKU[m.i.sku].brand))}</span>`;
+  const part = m.kit ? 'Kit' : md.pt === 't' ? 'Tester' : 'Product';
+  return `<div class="overlay" data-act="modalClose" data-self="1"><div class="sheet pkrsheet"><div class="grab"></div>
+    <div class="pkrh">You reported this as missing</div>
+    <div class="pkunq">Are you sure you want to mark it available?</div>
+    <div class="pkri pkrprod">${tile}<span class="grow"><span class="pkrn">${esc(m.name)}</span>${sub ? `<span class="pkrs">${esc(sub)}</span>` : ''}</span><span class="pkrtag">${part}</span></div>
+    <button class="btn full" data-act="pkUnrepOk">Yes, mark available</button>
+    <button class="btn ghost full pkuncancel" data-act="modalClose">Cancel</button>
+  </div></div>`;
+}
+function pkRowSheet(md) {
+  const t = T(), m = manifest(t).find(x => x.id === md.id); if (!m) return '';
+  const opts = pkRowOpts(t, m), sub = m.kit ? m.sub : (SKU[m.i.sku].variant || '').replace(/ – /g, ' · ');
+  const tile = m.kit ? `<span class="pkrt kit">${ic('bag', 's')}</span>` : `<span class="pkrt">${esc(initials(SKU[m.i.sku].brand))}</span>`;
+  return `<div class="overlay" data-act="modalClose" data-self="1"><div class="sheet pkrsheet"><div class="grab"></div>
+    <div class="pkrh">Report missing item</div>
+    <div class="pkri pkrprod">${tile}<span class="grow"><span class="pkrn">${esc(m.name)}</span>${sub ? `<span class="pkrs">${esc(sub)}</span>` : ''}</span></div>
+    <div class="pkrlab">What is missing?</div>
+    <div class="pkopts">${opts.map(o => `<button class="pkopt${md.v === o.v ? ' on' : ''}" data-act="pkRowSel" data-v="${o.v}"><span class="pkradio"></span>${o.l}</button>`).join('')}</div>
+    <button class="btn full" data-act="pkRowSubmit" ${md.v ? '' : 'disabled'}>Report</button>
+  </div></div>`;
+}
 function qcRow(t, m) {
   const p = t.p, ok = !!p.checks[m.id], tst = p.tst || {};
   if (m.kit) { const kNA = (p.kitNA || {})[m.id], kSw = (p.kitSwap || {})[m.id], kOn = kSw && (ui.swOpen || {})['pk:' + m.id];
-    return `<div class="prow pkrow pkkit${ok ? ' pkdone' : ''}${kOn ? ' pkswopen' : ''}">${kitThumb()}<div class="grow"><div class="pkname">${esc(m.name)}</div><div class="pkvar">${esc(m.sub)}</div>
-    <div class="pkbtns">${kNA ? pkOff('Picked') : pkBox(ok, 'check', m.id, 'Picked', false, pkRep(p, m.id + ':p'))}</div>${kNA ? `<div class="pkskipl">${ic('check', 's')}<div><div>Proceed without this kit</div><div class="pkskips">Confirmed by La&amp;Li</div></div></div>` : ''}${!ok && !kNA && pkRep(p, m.id + ':p') ? `<div class="pkrepl">${ic('alert', 's')} Reported missing</div>` : ''}${kSw ? `<div class="pkswap"><button class="pkswt pksbtn" data-act="swOpen" data-sku="pk:${m.id}" aria-expanded="${!!kOn}">${ic('return', 's')} Swapped<span style="display:inline-flex;transform:rotate(${kOn ? 270 : 90}deg)">${ic('chev', 's')}</span></button></div>` : ''}</div></div>${kOn ? `<div class="pkswafter"><div class="pkswb">${kitThumb()}<div class="grow"><div class="xs muted">Swapped kit</div><div class="small b">${esc(m.name)}</div><div class="xs muted">${esc(m.sub)}</div></div></div></div>` : ''}`; }
+    return `<div data-row="${m.id}" class="prow pkrow pkkit${ok ? ' pkdone' : ''}${kOn ? ' pkswopen' : ''}">${kitThumb()}<div class="grow"><div class="pkname">${esc(m.name)}</div><div class="pkvar">${esc(m.sub)}</div>
+    <div class="pkbtns">${kNA ? pkOff('Picked') : pkBox(ok, 'check', m.id, 'Picked', false, pkRep(p, m.id + ':p'))}</div>${kNA ? `<div class="pkskipl">${ic('check', 's')}<div><div>Proceed without this kit</div><div class="pkskips">Confirmed by La&amp;Li</div></div></div>` : ''}${!ok && !kNA && pkRep(p, m.id + ':p') ? `<div class="pkrepl">${ic('alert', 's')} Reported missing</div>` : ''}${kSw ? `<div class="pkswap"><button class="pkswt pksbtn" data-act="swOpen" data-sku="pk:${m.id}" aria-expanded="${!!kOn}">${ic('return', 's')} Swapped<span style="display:inline-flex;transform:rotate(${kOn ? 270 : 90}deg)">${ic('chev', 's')}</span></button></div>` : ''}</div>${pkRepBtn(t, m)}</div>${kOn ? `<div class="pkswafter"><div class="pkswb">${kitThumb()}<div class="grow"><div class="xs muted">Swapped kit</div><div class="small b">${esc(m.name)}</div><div class="xs muted">${esc(m.sub)}</div></div></div></div>` : ''}`; }
   const i = m.i, na = fullyNA(t, i), s = SKU[i.sku];
   const broken = ['tester', 'sealed'].some(pt => partSt(t, i.sku, pt) === 'broken');
   const tNA = partSt(t, i.sku, 'tester') === 'na', pNA = partSt(t, i.sku, 'sealed') === 'na';
@@ -3754,12 +3834,12 @@ function qcRow(t, m) {
   const swO = i.swapFrom && SKU[i.swapFrom], swOn = swO && (ui.swOpen || {})['pk:' + i.sku];
   const swT = swO ? `<div class="pkswap"><button class="pkswt pksbtn" data-act="swOpen" data-sku="pk:${i.sku}" aria-expanded="${!!swOn}">${ic('return', 's')} Swapped<span style="display:inline-flex;transform:rotate(${swOn ? 270 : 90}deg)">${ic('chev', 's')}</span></button></div>` : '';
   const swB = swOn ? `<div class="pkswafter"><div class="pkswb"><div class="pkbrand pkbsm">${esc(initials(swO.brand))}</div><div class="grow"><div class="xs muted">Swapped product</div><div class="small b">${esc(swO.brand)} ${esc(swO.name)}</div><div class="xs muted">${esc((swO.variant || '').replace(/ – /g, ' · '))}</div></div></div></div>` : '';
-  return `<div class="prow pkrow ${na ? 'na' : ''}${qcRowDone(t, m) && !na ? ' pkdone' : ''}${swOn ? ' pkswopen' : ''}">
+  return `<div data-row="${m.id}" class="prow pkrow ${na ? 'na' : ''}${qcRowDone(t, m) && !na ? ' pkdone' : ''}${swOn ? ' pkswopen' : ''}">
       <div class="pkbrand">${esc(initials(s.brand))}</div>
       <div class="grow"><div class="pkname">${esc(m.name)}</div><div class="pkvar">${esc((m.sub || '').replace(/ – /g, ' · '))}</div>${extraTag(i) ? `<div class="tags">${extraTag(i)}</div>` : ''}
         
         <div class="pkbtns">${i.tester ? (tNA ? pkOff('Tester') : pkBox(!!tst[m.id], 'tstCheck', m.id, 'Tester', broken, pkRep(p, m.id + ':t'))) : ''}${pNA ? pkOff('Product') : pkBox(ok, 'check', m.id, 'Product', broken, pkRep(p, m.id + ':p'))}</div>${brk}${tNA || pNA ? `<div class="pkskipl">${ic('check', 's')}<div><div>Proceed without ${tNA && pNA ? 'this item' : tNA ? 'the tester' : 'the product'}</div><div class="pkskips">Confirmed by La&amp;Li</div></div></div>` : ''}${pkRepLine(p, m.id, !!tst[m.id] || tNA, ok || pNA)}${swT}
-      </div>
+      </div>${pkRepBtn(t, m)}
     </div>${swB}
 `;
 }
@@ -3823,7 +3903,7 @@ function qc(t) {
   const pkOpen = pkUnrep(t), pkWait = pkWaiting(t);
   const body = `
     ${cancelBanner(t)}
-    <div class="qcmini"><div><span>Order ID</span><b>${t.id}</b></div><div class="qcck"><span>Pickup checklist</span><b>${qD}/${qT}</b></div></div>
+    ${p.pkTried && pkUnrep(t) ? `<div class="pkneedmsg">${ic('alert', 's')} Tick or report every item to continue</div>` : ''}<div class="qcmini"><div><span>Order ID</span><b>${t.id}</b></div><div class="qcck"><span>Pickup checklist</span><b>${qD}/${qT}</b></div></div>
     ${pkWait ? `<div class="banner pkwait"><span class="pkwic">${ic('clock', 's')}</span><div class="grow"><b>${pkWait} item${pkWait > 1 ? 's' : ''} reported</b><div class="pkoks">Please wait for confirmation regarding the order.</div><div class="row mt4" style="gap:12px;flex-wrap:wrap"><button class="link xs demo" data-act="pkResolve" data-v="skip">Demo: proceed without</button><button class="link xs demo" data-act="pkResolve" data-v="swap">Demo: swap item</button></div></div></div>` : p.repRes === 'skip' ? `<div class="banner ok pkrepok"><span class="pkokic">${ic('check', 's')}</span><div><b>Confirmed · proceed without</b><div class="pkoks">La&amp;Li confirmed you can go without the reported items.</div></div></div>` : p.repRes === 'swap' ? `<div class="banner ok pkrepok"><span class="pkokic">${ic('check', 's')}</span><div><b>Item swapped</b><div class="pkoks">Pick up the new product and tick it.</div></div></div>` : p.repOk && pkMissing(t).length ? `<div class="banner ok pkrepok"><span class="pkokic">${ic('check', 's')}</span><div><b>Confirmed</b><div class="pkoks">You can continue without the reported items.</div></div></div>` : ''}
     ${qcOneBox(t, main)}
     ${callCard}
@@ -3846,10 +3926,10 @@ function travel(t) {
   const q = `${t.address.line1}, ${t.address.area}`;
   const body = `
     ${cancelBanner(t)}
-    <a class="mapcard" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.address.area)}" target="_blank" rel="noopener"><span class="pinmark"><i></i></span><span class="maplbl">${esc(t.address.area.split(',')[0])}</span></a>
-    <div class="card">
-      <div class="row top">${ic('pin')}<div class="grow"><div class="b">${esc(t.customer.name)}</div><div class="small">${esc(t.address.line1)}, ${esc(t.address.area)} <button class="copychip" data-act="copyAddr" aria-label="Copy address">${ic('copy', 's')} Copy</button>${t.address.landmark ? `<br><span class="muted xs">Landmark: ${esc(t.address.landmark)}</span>` : ''}</div></div></div>
-      <a class="btn full mt navbtn" href="${mapLink(q)}" target="_blank" rel="noopener">${ic('nav', 's')} Navigate</a>
+    <div class="card trcard">
+      <div class="trad"><span class="tric">${ic('pin')}</span><div class="grow"><div class="trl">Address</div><div class="trv">${esc(t.address.line1)}, ${esc(t.address.area)}</div></div><button class="trcopy" data-act="copyAddr" aria-label="Copy address">${ic('copy', 's')} Copy</button></div>
+      <a class="mapcard trmap" href="${mapLink(q)}" target="_blank" rel="noopener"><span class="pinmark"><i></i></span><span class="maplbl">${esc(t.address.area.split(',')[0])}</span></a>
+      <a class="btn full navbtn trnav" href="${mapLink(q)}" target="_blank" rel="noopener">${ic('nav', 's')} Navigate</a>
     </div>
     ${instrCard(t)}
     ${callLink(t)}
@@ -3960,7 +4040,8 @@ function grpBoxes(t, list, row, wrap) {
   const hd = (l, n, x) => `<div class="tbh${x ? ' tbh2' : ''}"><b>${l}</b><span class="tbc">${n}</span></div>`;
   const nn = a => a.filter(x => !x.dk).reduce((c, x) => c + Math.max(1, shadesOf((x.i || x).sku).list.length), 0); /* one per shade; pour kit rows not counted */
   /* 12 Dec order (person): To buy, then To try & buy, then Added for you */
-  return `${by.length ? `<div class="tbox tbuy">${hd('To buy', nn(by))}${w(by.map(row).join(''))}</div>` : ''}${tr.length || ad.length ? `<div class="tbox">${tr.length ? hd('To try &amp; buy', nn(tr)) + w(tr.map(row).join('')) : ''}${ad.length ? hd('Added for you', nn(ad), tr.length) + w(ad.map(row).join('')) : ''}</div>` : ''}`;
+  /* 12 Dec 10:51 PM (person): all three groups in ONE box */
+  return by.length || tr.length || ad.length ? `<div class="tbox tone">${by.length ? hd('To buy', nn(by)) + w(by.map(row).join('')) : ''}${tr.length ? hd('To try &amp; buy', nn(tr), by.length) + w(tr.map(row).join('')) : ''}${ad.length ? hd('Added for you', nn(ad), by.length || tr.length) + w(ad.map(row).join('')) : ''}</div>` : '';
 }
 const DECANT_CATS = ['Skin care', 'Hair care', 'Fragrance', 'Body care'];
 const trialOpts = (sku, g) => g !== 'buy' && DECANT_CATS.includes(SKU[sku].cat) ? [['buyq', 'Buying'], ['nobuy', 'Not Buying']] : [['buy', 'Buying'], ['nobuy', 'Not Buying']];
@@ -4011,8 +4092,7 @@ function trial(t) {
     <div class="checkline npall" role="checkbox" aria-checked="${!!p.npAll}" tabindex="0" data-act="npAll"><span class="chk ${p.npAll ? 'on' : ''}">${p.npAll ? ic('check', 's') : ''}</span><div class="grow"><div class="b">Not buying anything</div></div></div>
     ${(() => { const G = g => t.items.filter(i => grpOf(t, i) === g), tr = G('try'), ad = G('added'), by = G('buy'), su = a => a.reduce((c, i) => c + Math.max(1, shadesOf(i.sku).list.length), 0);
       const hd = (l, n, x) => `<div class="tbh${x ? ' tbh2' : ''}"><b>${l}</b><span class="tbc">${n}</span></div>`;
-      return `${by.length ? `<div class="tbox tbuy">${hd('To buy', su(by))}${by.map(fullCard).join('')}</div>` : ''}
-      ${tr.length || ad.length ? `<div class="tbox">${tr.length ? hd('To try &amp; buy', su(tr)) + tr.map(fullCard).join('') : ''}${ad.length ? hd('Added for you', su(ad), tr.length) + ad.map(fullCard).join('') : ''}</div>` : ''}`; })()}
+      return by.length || tr.length || ad.length ? `<div class="tbox tone">${by.length ? hd('To buy', su(by)) + by.map(fullCard).join('') : ''}${tr.length ? hd('To try &amp; buy', su(tr), by.length) + tr.map(fullCard).join('') : ''}${ad.length ? hd('Added for you', su(ad), by.length || tr.length) + ad.map(fullCard).join('') : ''}</div>` : ''; })()}
     ${callLink(t)}
 `;
   const err = left && ui.trialErr ? `<div class="treerr" id="trialErr" data-act="trialNag">${ic('alert', 's')}<b class="grow">Complete the ${left} pending product${left > 1 ? 's' : ''}</b><span class="trgo">Show me</span></div>` : '';
@@ -4385,9 +4465,7 @@ function returnView0(t) {
 
   const photoReq = true;
   const goCard = handBack(t) ? `<div class="card"><div class="ct">${ic('store', 's')} Hand the items back</div>
-      <div class="small">You're at <b>${WH.name}</b>. Give the items you received back to the dark store manager, <b>${WH.staff}</b>.</div></div>` : `<div class="retcard"><div class="rc-top"><span class="rc-ic">${ic('return')}</span><div><div class="rc-t">Return inventory</div><div class="rc-s">Go to the dark store and return the remaining products</div></div></div>
-      <div class="rc-chips"><span class="rc-chip">${ic('pin', 's')}Sector 44, Gurugram</span><button class="rc-chip rc-call" data-act="contact" data-v="warehouse">${ic('phone', 's')}Call dark store</button></div>
-      <div class="rc-btns"><a class="btn sm grow" href="${mapLink(WH.mapQ)}" target="_blank" rel="noopener">${ic('nav', 's')} Navigate</a><button class="btn ghost sm grow" data-act="copyAddr" data-v="${esc(WH.addr)}" aria-label="Copy address">${ic('copy', 's')} Copy</button></div></div>`;
+      <div class="small">You're at <b>${WH.name}</b>. Give the items you received back to the dark store manager, <b>${WH.staff}</b>.</div></div>` : `<div class="retcard rc2"><div class="rc-top"><span class="rc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11V7L12 3.5 5 7v9l7 3.5"/><path d="M5 7l7 3.5L19 7"/><path d="M12 10.5v9"/><path d="M15 17.5a2.75 2.75 0 1 0 2.75-2.75H15.5"/><path d="M16.8 13.2l-1.6 1.55 1.6 1.55"/></svg></span><div class="grow"><div class="rc-t">Return inventory</div><div class="rc-s">Go to the dark store and return the remaining products</div></div><a class="rcnav" href="${mapLink(WH.mapQ)}" target="_blank" rel="noopener" aria-label="Warehouse navigation">${ic('nav')}</a></div></div>`;
   const cx = isCancelled(t) ? `<div class="banner bad">${ic('x', 's')}<div><b>Order cancelled</b><br><span class="xs">${esc(cancelInfo(t).reason)}. Return everything to the dark store.</span></div></div>` : '';
   const rOpen = retMissing(t), rLeft = rOpen.filter(x => !rmis(p, x.k)).length;
   const rBanner = p.rrepN ? `<div class="banner ok pkrepok"><span class="pkokic">${ic('check', 's')}</span><div><b>${p.rrepN} item${p.rrepN > 1 ? 's' : ''} reported</b><div class="pkoks">The dark store team has been notified.</div></div></div>` : '';
@@ -4866,6 +4944,8 @@ function modalView() {
   </div></div>`; }
   if (m.type === 'newOrder') return newOrderSheet(m);
   if (m.type === 'pkRep') return pkRepSheet(m);
+  if (m.type === 'pkRow') return pkRowSheet(m);
+  if (m.type === 'pkUnrep') return pkUnrepSheet(m);
   if (m.type === 'odc') return orderDetailsSheet(m);
   if (m.type === 'flash') return flashSheet(m);
   if (m.type === 'learn') return learnV2(m);
@@ -5016,9 +5096,10 @@ function notifView() {
 }
 
 /* ---------- Render ---------- */
-let SLIDING = false, PEND_RENDER = false;
+let SLIDING = false, PEND_RENDER = false, SLIDE_AT = 0;
 function render() {
-  if (SLIDING) { PEND_RENDER = true; return; }
+  if (SLIDING && Date.now() - SLIDE_AT < 4000) { PEND_RENDER = true; return; }
+  SLIDING = false;
   if (!S.onboarded) { OB.render(); paintJump(); save(); return; }
   const app = document.getElementById('app'); const mk = ui.modal ? [ui.modal.type, ui.modal.step || '', ui.modal.sheet ? 1 : 0, ui.modal.tid || '', ui.modal.sku || ''].join(':') : '';
   app.className = mk && mk === ui.lastMk ? 'noanim' : ''; ui.lastMk = mk;
@@ -5134,7 +5215,7 @@ function nudge(sl, keep) {
   if (!keep) setTimeout(() => { sl && sl.classList.remove('nshake'); if (el) el.classList.remove('nshake', 'needhl'); }, 1600);
 }
 function bindSliders() {
-  if (ui.pkNudge && Date.now() - ui.pkNudge < 1500) { ui.pkNudge = 0; setTimeout(() => { const el = document.querySelector('.pkwait') || document.querySelector('.card.photo'); if (el) { el.classList.remove('nshake'); void el.offsetWidth; el.classList.add('nshake', 'needhl'); if (!BOARD) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => el.classList.remove('nshake', 'needhl'), 1600); } try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} }, 40); }
+  if (ui.pkNudge && Date.now() - ui.pkNudge < 1500) { ui.pkNudge = 0; setTimeout(() => { const el = (ui.pkNudgeRow && document.querySelector(`.pkrow[data-row="${ui.pkNudgeRow}"]`)) || document.querySelector('.pkwait') || document.querySelector('.card.photo'); ui.pkNudgeRow = ''; if (el) { el.classList.remove('nshake'); void el.offsetWidth; el.classList.add('nshake', 'needhl'); if (!BOARD) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => el.classList.remove('nshake', 'needhl'), 1600); } try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} }, 40); }
   if (ui.nudgeDemo) setTimeout(() => nudge(document.querySelector('.slider.disabled'), true), 50);
   document.querySelectorAll('#app .slider').forEach(s => {
     const knob = s.querySelector('.knob'), fill = s.querySelector('.fill'), lbl = s.querySelector('.lbl');
@@ -5142,7 +5223,7 @@ function bindSliders() {
     const max = () => Math.max(1, s.clientWidth - knob.offsetWidth - 10);
     const sc = () => (typeof SCALE === 'number' && SCALE) || 1;
     let x0 = 0, dx = 0, drag = false, moved = false, pid = null;
-    const setX = (x, anim) => { knob.style.transition = anim ? '' : 'none'; fill.style.transition = anim ? 'width .25s' : 'none'; knob.style.transform = x ? `translateX(${x}px)` : ''; fill.style.width = x ? (x + 54) + 'px' : '0'; if (lbl) lbl.style.opacity = String(Math.max(0, .92 - x / max())); };
+    const setX = (x, anim) => { knob.style.transition = anim ? '' : 'none'; fill.style.transition = anim ? 'width .25s' : 'none'; knob.style.transform = x ? `translateX(${x}px)` : ''; fill.style.width = x ? (x + knob.offsetWidth + 6) + 'px' : '0'; if (lbl) lbl.style.opacity = String(Math.max(0, .92 - x / max())); };
     /* locked: say why, shake, and point at what is missing */
     const why = () => {
       if (['pickupDone', 'trialEnd'].includes(s.dataset.slide)) nudge(s);   /* these two also point at the missing item */
@@ -5159,7 +5240,7 @@ function bindSliders() {
     s.addEventListener('pointerdown', e => {
       if (e.button > 0) return;
       if (locked) { why(); return; }
-      drag = true; moved = false; SLIDING = true; pid = e.pointerId; x0 = e.clientX; dx = 0;
+      drag = true; moved = false; SLIDING = true; SLIDE_AT = Date.now(); pid = e.pointerId; x0 = e.clientX; dx = 0;
       left0 = s.getBoundingClientRect().left + (5 + knob.offsetWidth / 2) * sc();
       try { s.setPointerCapture(pid); } catch (er) {}
       e.preventDefault();
@@ -5389,10 +5470,14 @@ function act(a, d) {
       if (other) { toast(`Finish ${other.id} before starting a new visit`); break; }
       t.status = 'in_progress'; t.p.atStore = t.p.atStore || Date.now(); setStage('qc'); break;
     }
-    case 'check': t.p.checks[d.id] = !t.p.checks[d.id]; if (t.p.shc) delete t.p.shc[d.id]; t.p.repN = 0; break;
-    case 'tstCheck': t.p.tst = t.p.tst || {}; t.p.tst[d.id] = !t.p.tst[d.id]; t.p.repN = 0; break;
+    case 'check': if (!t.p.checks[d.id] && pkRep(t.p, d.id + ':p')) { ui.modal = { type: 'pkUnrep', id: d.id, pt: 'p' }; break; } t.p.checks[d.id] = !t.p.checks[d.id]; if (t.p.shc) delete t.p.shc[d.id]; t.p.repN = 0; break;
+    case 'tstCheck': if (!(t.p.tst || {})[d.id] && pkRep(t.p, d.id + ':t')) { ui.modal = { type: 'pkUnrep', id: d.id, pt: 't' }; break; } t.p.tst = t.p.tst || {}; t.p.tst[d.id] = !t.p.tst[d.id]; t.p.repN = 0; break;
     case 'pkRepOpen': if (d.v === 'ret' ? retMissing(t).length : pkMissing(t).length) ui.modal = { type: 'pkRep', sel: {}, ret: d.v === 'ret' }; break;
     case 'retTick2': { const ids = String(d.ids || '').split(',').filter(Boolean), ret = t.p.ret = t.p.ret || {}, on = ids.every(id => ret[id]); ids.forEach(id => { ret[id] = !on; }); t.p.rrepN = 0; break; }
+    case 'pkRowRep': { const m = manifest(t).find(x => x.id === d.id), o = m ? pkRowOpts(t, m) : []; if (o.length) ui.modal = { type: 'pkRow', id: d.id, v: o.length === 1 ? o[0].v : null }; break; }
+    case 'pkUnrepOk': { const m = ui.modal; if (!m || m.type !== 'pkUnrep') break; if (t.p.miss) delete t.p.miss[m.id + ':' + m.pt]; if (m.pt === 't') (t.p.tst = t.p.tst || {})[m.id] = true; else t.p.checks[m.id] = true; t.p.repN = 0; ui.modal = null; break; }
+    case 'pkRowSel': { const m = ui.modal; if (m && m.type === 'pkRow') m.v = d.v; break; }
+    case 'pkRowSubmit': { const m = ui.modal; if (!m || m.type !== 'pkRow' || !m.v) break; const ks = m.v === 'b' ? ['t', 'p'] : [m.v]; t.p.miss = t.p.miss || {}; ks.forEach(k => { t.p.miss[m.id + ':' + k] = Date.now(); }); t.p.repN = ks.length; t.p.repOk = false; t.p.repRes = null; t.p.pkTried = false; ui.modal = null; break; }
     case 'pkRepSel': { const m = ui.modal; if (m && m.type === 'pkRep') m.sel[d.k] = !m.sel[d.k]; break; }
     case 'pkRepSubmit': { const m = ui.modal; if (!m || m.type !== 'pkRep') break; const ks = Object.keys(m.sel).filter(k => m.sel[k]); if (m.ret) { t.p.rmiss = t.p.rmiss || {}; ks.forEach(k => { t.p.rmiss[k] = Date.now(); }); t.p.rrepN = ks.length; } else { t.p.miss = t.p.miss || {}; ks.forEach(k => { t.p.miss[k] = Date.now(); }); t.p.repN = ks.length; t.p.repOk = false; t.p.repRes = null; } ui.modal = null; break; }
     case 'shCheck': {
@@ -5463,7 +5548,7 @@ function act(a, d) {
       t.p.extrasAt = Date.now(); toast(`Dark store added ${n} extra product${n > 1 ? 's' : ''}${stalePickupPhoto(t) ? ' · retake the pickup photo' : ''}`); break;
     }
     case 'pickupDone': {
-      if (pkUnrep(t)) { ui.modal = { type: 'pkRep', sel: {} }; break; } /* something unticked: verify sheet */
+      if (pkUnrep(t)) { const f = pkMissing(t).find(x => !pkRep(t.p, x.k)); ui.pkNudgeRow = f ? f.k.split(':')[0] : ''; t.p.pkTried = true; ui.pkNudge = Date.now(); break; } /* something unticked and not reported: point to it */
       if (pkWaiting(t)) { ui.pkNudge = Date.now(); break; } /* reported: wait for confirmation */
       if (!(t.p.photos || {}).pickup || !pickupPhotoOk(t)) { ui.pkNudge = Date.now(); break; }
       t.p.pickedAt = Date.now(); setStage('travel'); toast('Pickup confirmed'); break; }
@@ -6259,23 +6344,26 @@ if (BOARD) {
       ['1 · Pick items', J('qc')],
       ['1 · Pick items · Tester and Product ticks', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'tstCheck', { id: 'M1s2' }], ['scroll', '.qcone', 'start']), 'Every shade is its own line: brand initials tile, name, shade · Tester and Product ticks side by side · a line is done when both are ticked'],
       ['1 · Pick items · lines ticked', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'tstCheck', { id: 'M1s2' }], ['act', 'check', { id: 'M1s2' }], ['scroll', '.qcone', 'start']), 'Both shade lines ticked (Tester + Product) · the Pickup checklist count goes up by one per line · Kit rows have one Picked tick'],
-      ['1 · Pick items · slide → Verify your products', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pickupDone', {}], ['act', 'pkRepSel', { k: 'M1s2:t' }], ['act', 'pkRepSel', { k: 'M1s2:p' }]), 'No Report button · she slides Slide to travel · if anything is unticked a sheet asks: Are any of these items missing? · she ticks the missing ones · one Report button (tap outside to go back to the checklist)'],
-      ['1 · Pick items · reported, waiting', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pickupDone', {}], ['act', 'pkRepSel', { k: 'M1s2:t' }], ['act', 'pkRepSel', { k: 'M1s2:p' }], ['act', 'pkRepSubmit', {}], ['scroll', '.pkwait', 'start']), 'Back on the checklist: “N items reported · Please wait for confirmation regarding the order.” · reported parts stay unticked with a red line · sliding again only shakes this message until La&Li confirms'],
-      ['1 · Pick items · La&Li: proceed without', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pickupDone', {}], ['act', 'pkRepSel', { k: 'M1s2:t' }], ['act', 'pkRepSel', { k: 'M1s2:p' }], ['act', 'pkRepSubmit', {}], ['act', 'pkResolve', { v: 'skip' }], ['scroll', '.pkskipl', 'center']), 'La&Li confirms she goes without the reported item · its Tester and Product boxes are greyed out and can’t be ticked · line: La&Li confirmed · proceed without this item · it no longer blocks the slider'],
-      ['1 · Pick items · Order details · proceed without', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pickupDone', {}], ['act', 'pkRepSel', { k: 'M1s2:t' }], ['act', 'pkRepSel', { k: 'M1s2:p' }], ['act', 'pkRepSubmit', {}], ['act', 'pkResolve', { v: 'skip' }], ['act', 'toggleOrderInfo']), 'Same in the Order details sheet: the item is greyed out and struck through with a Proceed without product chip'],
-      ['1 · Pick items · La&Li: item swapped', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pickupDone', {}], ['act', 'pkRepSel', { k: 'M1s2:t' }], ['act', 'pkRepSel', { k: 'M1s2:p' }], ['act', 'pkRepSubmit', {}], ['act', 'pkResolve', { v: 'swap' }], ['scroll', '.pkswap', 'center']), 'La&Li swaps the missing item for another product · the row shows the new product with a green Swapped toggle (closed) · fresh Tester and Product boxes to tick'],
-      ['1 · Pick items · Swapped toggle open', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pickupDone', {}], ['act', 'pkRepSel', { k: 'M1s2:t' }], ['act', 'pkRepSel', { k: 'M1s2:p' }], ['act', 'pkRepSubmit', {}], ['act', 'pkResolve', { v: 'swap' }], ['act', 'swOpen', { sku: 'pk:M3s1' }], ['scroll', '.pkswap', 'center']), 'Tap Swapped to see the product it replaced (opens under the row) · tap again to close'],
-      ['1 · Pick items · Order details · swapped', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pickupDone', {}], ['act', 'pkRepSel', { k: 'M1s2:t' }], ['act', 'pkRepSel', { k: 'M1s2:p' }], ['act', 'pkRepSubmit', {}], ['act', 'pkResolve', { v: 'swap' }], ['act', 'toggleOrderInfo']), 'Order details sheet shows the new product with the same green Swapped toggle (closed)'],
-      ['1 · Pick items · Order details · Swapped toggle open', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pickupDone', {}], ['act', 'pkRepSel', { k: 'M1s2:t' }], ['act', 'pkRepSel', { k: 'M1s2:p' }], ['act', 'pkRepSubmit', {}], ['act', 'pkResolve', { v: 'swap' }], ['act', 'toggleOrderInfo'], ['act', 'swOpen', { sku: 'odc:M3s1' }]), 'Tap Swapped to see the swapped product'],
-      ['1 · Pick items · kit reported, waiting', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pickupDone', {}], ['act', 'pkRepSel', { k: 'K1:p' }], ['act', 'pkRepSubmit', {}], ['scroll', '.pkkit', 'center']), 'A missing kit is reported the same way as a product (Verify your products sheet) · waits for La&Li'],
-      ['1 · Pick items · kit: proceed without', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pickupDone', {}], ['act', 'pkRepSel', { k: 'K1:p' }], ['act', 'pkRepSubmit', {}], ['act', 'pkResolve', { v: 'skip' }], ['scroll', '.pkkit .pkskipl', 'center']), 'La&Li confirms she goes without the kit · Picked box greyed out · green Proceed without this kit · the kit is left out of Return inventory'],
-      ['1 · Pick items · kit swapped', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pickupDone', {}], ['act', 'pkRepSel', { k: 'K1:p' }], ['act', 'pkRepSubmit', {}], ['act', 'pkResolve', { v: 'swap' }], ['act', 'swOpen', { sku: 'pk:K1' }], ['scroll', '.pkkit .pkswap', 'center']), 'La&Li gives a replacement kit · green Swapped toggle (open here) · tick Picked again'],
-      ['1 · Pick items · slide again → Already reported', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pickupDone', {}], ['act', 'pkRepSel', { k: 'M1s2:t' }], ['act', 'pkRepSubmit', {}], ['act', 'pickupDone', {}]), 'Sliding again with other items unticked reopens the sheet · earlier reports sit under Already reported at the bottom'],
+      ['1 · Pick items · Report on a product', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'M1s2' }], ['act', 'pkRowSel', { v: 'b' }]), 'Every row with something unticked has its own Report button · tap it: Report missing item sheet for that product · choose Tester missing, Sealed product missing or Both missing · Report'],
+      ['1 · Pick items · reported, waiting', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'M1s2' }], ['act', 'pkRowSel', { v: 'b' }], ['act', 'pkRowSubmit', {}], ['scroll', '.pkwait', 'start']), 'Back on the checklist: “N items reported · Please wait for confirmation regarding the order.” · reported parts stay unticked with a red line · sliding again only shakes this message until La&Li confirms'],
+      ['1 · Pick items · La&Li: proceed without', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'M1s2' }], ['act', 'pkRowSel', { v: 'b' }], ['act', 'pkRowSubmit', {}], ['act', 'pkResolve', { v: 'skip' }], ['scroll', '.pkskipl', 'center']), 'La&Li confirms she goes without the reported item · its Tester and Product boxes are greyed out and can’t be ticked · line: La&Li confirmed · proceed without this item · it no longer blocks the slider'],
+      ['1 · Pick items · Order details · proceed without', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'M1s2' }], ['act', 'pkRowSel', { v: 'b' }], ['act', 'pkRowSubmit', {}], ['act', 'pkResolve', { v: 'skip' }], ['act', 'toggleOrderInfo']), 'Same in the Order details sheet: the item is greyed out and struck through with a Proceed without product chip'],
+      ['1 · Pick items · La&Li: item swapped', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'M1s2' }], ['act', 'pkRowSel', { v: 'b' }], ['act', 'pkRowSubmit', {}], ['act', 'pkResolve', { v: 'swap' }], ['scroll', '.pkswap', 'center']), 'La&Li swaps the missing item for another product · the row shows the new product with a green Swapped toggle (closed) · fresh Tester and Product boxes to tick'],
+      ['1 · Pick items · Swapped toggle open', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'M1s2' }], ['act', 'pkRowSel', { v: 'b' }], ['act', 'pkRowSubmit', {}], ['act', 'pkResolve', { v: 'swap' }], ['act', 'swOpen', { sku: 'pk:M3s1' }], ['scroll', '.pkswap', 'center']), 'Tap Swapped to see the product it replaced (opens under the row) · tap again to close'],
+      ['1 · Pick items · Order details · swapped', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'M1s2' }], ['act', 'pkRowSel', { v: 'b' }], ['act', 'pkRowSubmit', {}], ['act', 'pkResolve', { v: 'swap' }], ['act', 'toggleOrderInfo']), 'Order details sheet shows the new product with the same green Swapped toggle (closed)'],
+      ['1 · Pick items · Order details · Swapped toggle open', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'M1s2' }], ['act', 'pkRowSel', { v: 'b' }], ['act', 'pkRowSubmit', {}], ['act', 'pkResolve', { v: 'swap' }], ['act', 'toggleOrderInfo'], ['act', 'swOpen', { sku: 'odc:M3s1' }]), 'Tap Swapped to see the swapped product'],
+      ['1 · Pick items · tick a reported item', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'M1s2' }], ['act', 'pkRowSel', { v: 'b' }], ['act', 'pkRowSubmit', {}], ['act', 'tstCheck', { id: 'M1s2' }]), 'She taps the box of something she reported missing · sheet “You reported this as missing · Are you sure you want to mark it available?” · Yes, mark available ticks it and clears that report · Cancel leaves it as reported'],
+      ['1 · Pick items · back to Task details · proceed without', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'M1s2' }], ['act', 'pkRowSel', { v: 'b' }], ['act', 'pkRowSubmit', {}], ['act', 'pkResolve', { v: 'skip' }], ['act', 'back'], ['scroll', '.pcard2 .pkskipl', 'center']), 'Task details shows the same green “Proceed without this item · Confirmed by La&Li” box on that product card'],
+      ['1 · Pick items · back to Task details · swapped', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'M1s2' }], ['act', 'pkRowSel', { v: 'b' }], ['act', 'pkRowSubmit', {}], ['act', 'pkResolve', { v: 'swap' }], ['act', 'back'], ['act', 'swOpen', { sku: 'td:M3s1' }], ['scroll', '.pcard2 .pkswap', 'center']), 'Swapped product on Task details has the same green Swapped toggle · open shows the product it replaced'],
+      ['1 · Pick items · kit reported, waiting', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'K1' }], ['act', 'pkRowSubmit', {}], ['scroll', '.pkkit', 'center']), 'A missing kit is reported from its own Report button (Kit missing) · waits for La&Li'],
+      ['1 · Pick items · kit: proceed without', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'K1' }], ['act', 'pkRowSubmit', {}], ['act', 'pkResolve', { v: 'skip' }], ['scroll', '.pkkit .pkskipl', 'center']), 'La&Li confirms she goes without the kit · Picked box greyed out · green Proceed without this kit · the kit is left out of Return inventory'],
+      ['1 · Pick items · kit swapped', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'K1' }], ['act', 'pkRowSubmit', {}], ['act', 'pkResolve', { v: 'swap' }], ['act', 'swOpen', { sku: 'pk:K1' }], ['scroll', '.pkkit .pkswap', 'center']), 'La&Li gives a replacement kit · green Swapped toggle (open here) · tick Picked again'],
+      ['1 · Pick items · only the tester reported', J('qc', ['act', 'tstCheck', { id: 'M1s1' }], ['act', 'check', { id: 'M1s1' }], ['act', 'pkRowRep', { id: 'M1s2' }], ['act', 'pkRowSel', { v: 't' }], ['act', 'pkRowSubmit', {}], ['scroll', '.pkrepl', 'center']), 'Only the tester reported · the row keeps its Report button for the sealed product · red line Reported missing: Tester'],
       ['1 · Pick items · all ticked', J('qc', ['act', 'checkAll', { v: 'on' }], ['scroll', '.card.photo', 'start']), 'Every Tester and Product ticked · pickup photo, then Slide to travel'],
       ['2 · Travel to customer', J('travel', ['scroll', '.instrcard']), 'The customer\'s instruction (for example Do not ring the bell) shows in a plain card right under the address and Navigate button'],
       ['3 · Arrival selfie', J('arrival'), 'The same plain instruction card sits under the selfie at the door'],
       ['4 · Verify customer', J('verify')],
-      ['5 · Beauty trial', J('trial'), 'Two boxes: To try & buy + Added for you, then To buy · Buying / Not Buying on every product (every shade on shade products)'],
+      ['5 · Beauty trial', J('trial'), 'One box: To buy, To try & buy, Added for you · Buying / Not Buying on every product (every shade on shade products)'],
       ['5 · Beauty trial · swapped item', J('trial', ['act', 'swapDemo', {}], ['scroll', '.swdd', 'center']), 'An item La&Li swapped at pickup shows as the new product with a green Swapped item bar · the original product is closed in a dropdown (Swapped by)'],
       ['5 · Beauty trial · swapped item · dropdown open', J('trial', ['act', 'swapDemo', {}], ['act', 'swOpen', { sku: 'M3s1' }], ['scroll', '.swdd', 'center']), 'Open the dropdown to see the original product'],
       ['5 · Beauty trial · Order details sheet', J('trial', ['act', 'toggleOrderInfo']), 'Order details row is on every journey screen (Pick items to Return inventory) · tap opens a bottom sheet: Order ID, customer, location, expected arrival and Items (N) with photo, Qty, shade and size · no prices'],
@@ -6306,7 +6394,7 @@ if (BOARD) {
     ] },
     { id: 'F', title: 'Pick items · tick and photo', sub: 'At the dark store: tick all items, then take the pickup photo', screens: [
       ['1 · Tick items', J('qc', ['act', 'checkAll', { v: 'on' }])],
-      ['Slide while something is unticked', J('qc', ['act', 'pickupDone', {}]), 'Slide to travel is always on · sliding with anything unticked opens Verify your products (tick the missing items or go back to the checklist) · with everything ticked but no photo, the photo card shakes'],
+      ['Slide while something is unticked', J('qc', ['act', 'pickupDone', {}]), 'Slide to travel is always on · sliding with an item unticked and not reported shows Tick or report every item to continue and shakes that row · with everything ticked but no photo, the photo card shakes'],
       ['1 · All ticked · pickup photo', J('qc', ['act', 'checkAll', { v: 'on' }], ['photo', 'demo', 'pickup'], ['scroll', 'end'])],
     ] },
     { id: 'G', title: 'During the visit · other cases', sub: 'Arrival, verify and trial variations', screens: [
@@ -6442,7 +6530,7 @@ if (BOARD) {
 .sphead{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e3e3e3;background:#fafafa}
 .sphead b{flex:1;font-size:13px}
 .sphead button{font-size:12px;font-weight:600;border:1px solid #d4d4d4;border-radius:999px;padding:6px 10px;background:#fff;min-height:32px}
-.splist{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 0 8px}
+.splist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 0 8px}
 .spg{font-size:13px;font-weight:700;color:#333;padding:12px 14px 6px;background:#fff;border-top:1px solid #eee}.spg:first-child{border-top:0}
 .spo{display:block;width:100%;text-align:left;font-size:13px;color:#333;padding:9px 14px 9px 32px;line-height:1.35;min-height:38px}
 .spo:hover{background:#eef3fd}
@@ -6457,6 +6545,14 @@ if (BOARD) {
 .spnone{padding:24px 14px;text-align:center;color:#6f6f6f;font-size:13px}
 .sphead p{font-size:11.5px;color:#6f6f6f;font-weight:500}
 @media (prefers-reduced-motion:reduce){.sbtn,.spick{transition:none}}
+
+/* smooth phone scrolling: the page itself never moves or bounces (the bounce showed white); only the screen's own list scrolls */
+@media (max-width:520px),(hover:none) and (pointer:coarse){
+  html,body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none}
+  .content,.sheet,.splist{overscroll-behavior:contain}
+}
+/* shorter slide-to-confirm bar, centred */
+.slider{width:min(100%,280px)!important;max-width:280px;margin-left:auto!important;margin-right:auto!important;flex:none!important;align-self:center}
 </style>
 <script>
 {
@@ -6534,16 +6630,25 @@ if (BOARD) {
   /* phone mode: colour the notch / status-bar strip and the browser bar to match the top of the current screen, so no white band shows */
   const PHONE_MQ = matchMedia('(max-width:520px), (hover:none) and (pointer:coarse)');
   const appEl = document.getElementById('app'), theme = document.querySelector('meta[name="theme-color"]');
+  let lastBg = '';
+  const opaque = c => { const m = c && c.match(/rgba?\(([^)]+)\)/); if (!m) return false; const v = m[1].split(',').map(Number); return v.length < 4 || v[3] >= 0.99; };
   function tint() {
-    if (!PHONE_MQ.matches) { appEl.style.background = ''; return; }
+    if (!PHONE_MQ.matches) { if (lastBg) { appEl.style.background = ''; document.body.style.background = ''; document.documentElement.style.background = ''; lastBg = ''; } return; }
     const y = (parseFloat(getComputedStyle(appEl).paddingTop) || 0) + 2;
-    let el = document.elementFromPoint(innerWidth / 2, y), bg = '';
-    while (el && el !== document.documentElement) { if (el === btn || pick.contains(el)) { el = el.parentElement; continue; } const c = getComputedStyle(el).backgroundColor; if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) { bg = c; break; } el = el.parentElement; }
+    let bg = '';
+    for (const el of document.elementsFromPoint(innerWidth / 2, y)) {   /* first solid colour under the top edge; see-through dimmers and the S button are skipped */
+      if (el === appEl || el === btn || pick.contains(el) || el === document.body || el === document.documentElement || el.id === 'phone' || el.id === 'stage') continue;
+      const c = getComputedStyle(el).backgroundColor; if (opaque(c)) { bg = c; break; }
+    }
     bg = bg || '#ffffff';
-    appEl.style.background = bg; document.body.style.background = bg; if (theme) theme.setAttribute('content', bg);
+    if (bg === lastBg) return; lastBg = bg;
+    appEl.style.background = bg; document.body.style.background = bg; document.documentElement.style.background = bg; if (theme) theme.setAttribute('content', bg);
   }
-  new MutationObserver(() => requestAnimationFrame(() => { place(); tint(); })).observe(document.getElementById('app'), { childList: true, subtree: true });
-  addEventListener('resize', () => { place(); tint(); }); place(); requestAnimationFrame(tint);
+  /* run once per screen change (not on every timer tick) */
+  let syncQ = false;
+  const sync = () => { if (syncQ) return; syncQ = true; requestAnimationFrame(() => { syncQ = false; place(); tint(); }); };
+  new MutationObserver(sync).observe(document.getElementById('app'), { childList: true });
+  addEventListener('resize', sync); sync();
 
   const total = F.reduce((n, f) => n + f.screens.length, 0);
   function draw() {
