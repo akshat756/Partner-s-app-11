@@ -2022,7 +2022,7 @@ const REAL_NOW = Date.now.bind(Date);
 let CLOCK_OFF = 0;
 Date.now = () => REAL_NOW() + CLOCK_OFF;
 const DEMO_START = [7, 30];
-const KEY = 'wingit_partner_mock_v27';
+const KEY = 'lali_partner_mobile_v28';   /* new key: progress saved by older versions is not loaded, so old data can't break new screens */
 const OB_KEY = 'wingit_onboard_v1';
 /* Board mode: the screen board opens this file in an iframe whose name is {board:1, steps:[…]}. Nothing is saved or restored, the phone chrome is hidden, and the steps put the app on one exact screen. */
 const BCFG = (() => { try { const c = JSON.parse(window.name); return c && c.board ? c : null; } catch (e) { return null; } })();
@@ -5097,9 +5097,24 @@ function notifView() {
 
 /* ---------- Render ---------- */
 let SLIDING = false, PEND_RENDER = false, SLIDE_AT = 0;
+let RENDER_FAILS = 0;
+/* safety net: if a tap or a screen ever breaks (for example on old saved data), start a fresh demo on Home instead of freezing */
+function recoverDemo(e) {
+  console.error('the app hit an error and reset the demo', e);
+  if (++RENDER_FAILS > 2) return;   /* never loop */
+  try { localStorage.removeItem(KEY); } catch (er) {}
+  S = seed(); S.onboarded = true; CLOCK_OFF = S.clockOff || 0;
+  for (const k of Object.keys(ui)) delete ui[k];
+  Object.assign(ui, { viewStage: null, modal: null, toast: null, editAddr: false, otp: '', otpErr: false, cash: '' });
+  ui.toast = 'Something went wrong on that screen · the demo was reset';
+  render();
+  setTimeout(() => { if (ui.toast && ui.toast.startsWith('Something went wrong')) { ui.toast = null; render(); } }, 2800);
+}
 function render() {
-  if (SLIDING && Date.now() - SLIDE_AT < 4000) { PEND_RENDER = true; return; }
-  SLIDING = false;
+  try { renderScreen(); RENDER_FAILS = 0; } catch (e) { recoverDemo(e); }
+}
+function renderScreen() {
+  SLIDING = false; PEND_RENDER = false;   /* never hold a redraw back: every tap shows at once */
   if (!S.onboarded) { OB.render(); paintJump(); save(); return; }
   const app = document.getElementById('app'); const mk = ui.modal ? [ui.modal.type, ui.modal.step || '', ui.modal.sheet ? 1 : 0, ui.modal.tid || '', ui.modal.sku || ''].join(':') : '';
   app.className = mk && mk === ui.lastMk ? 'noanim' : ''; ui.lastMk = mk;
@@ -5234,7 +5249,7 @@ function bindSliders() {
       tip.textContent = m; tip.classList.remove('show'); void tip.offsetWidth; tip.classList.add('show');
       clearTimeout(tip._t); tip._t = setTimeout(() => tip.classList.remove('show'), 2600);
     };
-    const done = () => { SLIDING = false; setX(max(), true); fill.style.width = '100%'; s.classList.add('sldone'); try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} setTimeout(() => { act(s.dataset.slide, {}); if (PEND_RENDER) { PEND_RENDER = false; render(); } }, 200); };
+    const done = () => { SLIDING = false; setX(max(), true); fill.style.width = '100%'; s.classList.add('sldone'); try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} setTimeout(() => { try { act(s.dataset.slide, {}); } catch (er) { recoverDemo(er); } if (PEND_RENDER) { PEND_RENDER = false; render(); } }, 200); };
     const hint = () => { setX(46, true); setTimeout(() => setX(0, true), 260); };
     let left0 = 0;   /* the knob follows the finger wherever she touches the bar */
     s.addEventListener('pointerdown', e => {
@@ -5762,12 +5777,13 @@ function act(a, d) {
   render();
 }
 
+document.getElementById('app').onclick = function () {};   /* iPhone: makes Safari send taps on every element inside the app */
 document.addEventListener('click', e => {
   if (ui.dd && !e.target.closest('.dd')) { ui.dd = null; if (!e.target.closest('[data-act]')) { render(); return; } }
   const el = e.target.closest('[data-act]'); if (!el) return;
   if (el.dataset.self && e.target !== el) return;
   if (el.tagName === 'A') return;
-  act(el.dataset.act, el.dataset);
+  try { act(el.dataset.act, el.dataset); } catch (er) { recoverDemo(er); }
 });
 document.addEventListener('change', e => {
   const el = e.target, k = el.dataset.in; if (!k) return; const t = T();
@@ -6553,6 +6569,16 @@ if (BOARD) {
 }
 /* shorter slide-to-confirm bar, centred */
 .slider{width:min(100%,280px)!important;max-width:280px;margin-left:auto!important;margin-right:auto!important;flex:none!important;align-self:center}
+
+/* taps: instant on phones (no 300 ms wait, no double-tap zoom) and every tappable row counts as a tap on iPhone */
+html,body,#app{touch-action:manipulation}
+[data-act],[data-go],[data-dk],.card.tap,.prow,.kbitem,.menu button,.nav button{cursor:pointer;-webkit-user-select:none;user-select:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}
+button,[data-act]{-webkit-touch-callout:none}
+
+/* slide bar keeps its own size in every footer, row or column (a 78% flex rule squashed it to 0 px tall on Beauty trial) */
+#app .foot .slider,#app .footcol .slider,#app .slider{flex:0 0 auto!important;width:min(100%,280px)!important;max-width:280px;height:52px!important;min-height:52px;margin-left:auto!important;margin-right:auto!important;align-self:center}
+#app .footcol{min-width:0}
 </style>
 <script>
 {
