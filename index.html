@@ -1951,7 +1951,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(133,0,57,.35);out
 .topbar:has(.emgwrap) .tt{min-width:64px}
 .retcust .rcid{flex:0 0 auto}
 .retcust b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rc-call{border:0;font:inherit;cursor:pointer;color:var(--primary);font-weight:700}</style>
+.rc-call{border:0;font:inherit;cursor:pointer;color:var(--primary);font-weight:700}
+/* slide-to-confirm: drag anywhere on the bar */
+.slider{touch-action:none;cursor:grab;outline:none}
+.slider:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--primary)}
+.slider:active{cursor:grabbing}
+.slider .knob{pointer-events:none;will-change:transform}
+.slider .lbl{transition:opacity .15s}
+.slider.disabled{cursor:not-allowed}
+.slider.sldone .lbl{opacity:0!important}
+.sltip{position:absolute;left:64px;right:16px;bottom:calc(100% + 8px);background:#171717;color:#fff;font-size:12.5px;font-weight:600;line-height:1.35;text-align:center;padding:9px 12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:5}
+.sltip.show{opacity:1;transform:none}
+.foot,.footcol{position:relative}
+</style>
 </head>
 <body>
 
@@ -2680,13 +2692,14 @@ function seed() {
     notifs.push({ kind: 'pay', text: `Payment received · ${rs(sub - Math.round(sub * 0.10))} from ${t.customer.name}`, id: t.id, at: t.p.pay.at, read: true }); });
   Object.values(tasks).filter(t => t.p && t.p.retCheck && t.p.retCheck.status === 'approved').forEach(t => notifs.push({ kind: 'ret', text: `Return approved by ${WH.staff}`, id: t.id, at: t.p.retCheck.at, read: true }));
   notifs.sort((a, b) => b.at - a.at); notifs.slice(0, 2).forEach(n => { n.read = false; });
-  return { v: 19, notifs: notifs.slice(0, 14), onboarded: false, ob: null, clockOff: CLOCK_OFF, realDay: new Date(REAL_NOW()).toDateString(), tab: 'home', view: 'tabs', taskId: null, orderId: null, filter: 'all', tasks, order: Object.keys(tasks) };
+  return { v: 19, notifs: notifs.slice(0, 14), onboarded: true, ob: null, clockOff: CLOCK_OFF, realDay: new Date(REAL_NOW()).toDateString(), tab: 'home', view: 'tabs', taskId: null, orderId: null, filter: 'all', tasks, order: Object.keys(tasks) };
 }
 
 /* ---------- State ---------- */
 function load() { if (BOARD) return null; try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.v === 19 && s.realDay === new Date(REAL_NOW()).toDateString() ? s : null; } catch (e) { return null; } }
 function save() { if (BOARD) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = load() || seed(); CLOCK_OFF = S.clockOff || 0;
+if (!BOARD && !S.onboarded) S.onboarded = true;   /* mobile build: no sign-up on open, the app starts on Home */
 const ui = { viewStage: null, modal: null, toast: null, editAddr: false, otp: '', otpErr: false, cash: '' };
 let toastTimer = null, lastKey = '';
 
@@ -2735,7 +2748,8 @@ const mapSrc = q => `https://www.google.com/maps?q=${encodeURIComponent(q)}&outp
 const mapLink = q => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
 const miniStars = n => `<span class="ministars">${[1, 2, 3, 4, 5].map(i => `<span class="${i <= n ? '' : 'off'}">${starSvg}</span>`).join('')}</span>`;
 function slider(action, label, enabled, offLabel) {
-  return `<div class="slider ${enabled ? '' : 'disabled'}" data-slide="${action}"><div class="fill"></div><span class="lbl">${label}</span><div class="knob">${ic('arrow')}</div></div>`;
+  const off = String(offLabel || '').replace(/"/g, '&quot;');
+  return `<div class="slider ${enabled ? '' : 'disabled'}" data-slide="${action}" data-off="${off}" role="button" tabindex="0" aria-label="${String(label).replace(/<[^>]+>/g, '')}${enabled ? '' : ' (locked)'}" aria-disabled="${!enabled}"><div class="fill"></div><span class="lbl">${label}</span><div class="knob">${ic('arrow')}</div></div>`;
 }
 function toast(msg) { /* step confirmations turned off */ }
 const histTotals = h => { const sub = h.items.reduce((a, i) => a + SKU[i.sku].price * i.bought, 0); const disc = Math.round(sub * 0.10); return { sub, disc, total: sub - disc }; };
@@ -5002,7 +5016,9 @@ function notifView() {
 }
 
 /* ---------- Render ---------- */
+let SLIDING = false, PEND_RENDER = false;
 function render() {
+  if (SLIDING) { PEND_RENDER = true; return; }
   if (!S.onboarded) { OB.render(); paintJump(); save(); return; }
   const app = document.getElementById('app'); const mk = ui.modal ? [ui.modal.type, ui.modal.step || '', ui.modal.sheet ? 1 : 0, ui.modal.tid || '', ui.modal.sku || ''].join(':') : '';
   app.className = mk && mk === ui.lastMk ? 'noanim' : ''; ui.lastMk = mk;
@@ -5120,22 +5136,51 @@ function nudge(sl, keep) {
 function bindSliders() {
   if (ui.pkNudge && Date.now() - ui.pkNudge < 1500) { ui.pkNudge = 0; setTimeout(() => { const el = document.querySelector('.pkwait') || document.querySelector('.card.photo'); if (el) { el.classList.remove('nshake'); void el.offsetWidth; el.classList.add('nshake', 'needhl'); if (!BOARD) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => el.classList.remove('nshake', 'needhl'), 1600); } try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} }, 40); }
   if (ui.nudgeDemo) setTimeout(() => nudge(document.querySelector('.slider.disabled'), true), 50);
-  document.querySelectorAll('.slider').forEach(s => {
-    if (s.classList.contains('disabled')) { if (['pickupDone', 'trialEnd'].includes(s.dataset.slide)) s.addEventListener('pointerdown', () => nudge(s)); return; } /* shake only on Pick items and Beauty trial */
-    const knob = s.querySelector('.knob'), fill = s.querySelector('.fill');
-    let x0 = 0, dx = 0, drag = false;
-    const max = () => s.clientWidth - knob.offsetWidth - 10;
-    knob.addEventListener('pointerdown', e => { drag = true; x0 = e.clientX; dx = 0; knob.setPointerCapture(e.pointerId); knob.style.transition = 'none'; });
-    knob.addEventListener('pointermove', e => { if (!drag) return; dx = Math.max(0, Math.min(max(), (e.clientX - x0) / SCALE * 1.5)); knob.style.transform = `translateX(${dx}px)`; fill.style.width = (dx + 54) + 'px'; });
-    const end = () => {
-      if (!drag) return; drag = false; knob.style.transition = '';
-      if (dx >= max() * 0.6) { knob.style.transform = `translateX(${max()}px)`; fill.style.width = '100%'; setTimeout(() => act(s.dataset.slide, {}), 180); }
-      else { knob.style.transform = ''; fill.style.width = '0'; }
+  document.querySelectorAll('#app .slider').forEach(s => {
+    const knob = s.querySelector('.knob'), fill = s.querySelector('.fill'), lbl = s.querySelector('.lbl');
+    const locked = s.classList.contains('disabled');
+    const max = () => Math.max(1, s.clientWidth - knob.offsetWidth - 10);
+    const sc = () => (typeof SCALE === 'number' && SCALE) || 1;
+    let x0 = 0, dx = 0, drag = false, moved = false, pid = null;
+    const setX = (x, anim) => { knob.style.transition = anim ? '' : 'none'; fill.style.transition = anim ? 'width .25s' : 'none'; knob.style.transform = x ? `translateX(${x}px)` : ''; fill.style.width = x ? (x + 54) + 'px' : '0'; if (lbl) lbl.style.opacity = String(Math.max(0, .92 - x / max())); };
+    /* locked: say why, shake, and point at what is missing */
+    const why = () => {
+      if (['pickupDone', 'trialEnd'].includes(s.dataset.slide)) nudge(s);   /* these two also point at the missing item */
+      else { s.classList.remove('nshake'); void s.offsetWidth; s.classList.add('nshake'); setTimeout(() => s.classList.remove('nshake'), 600); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} }
+      const m = s.dataset.off || 'Finish the steps above first';
+      let tip = s.parentElement.querySelector('.sltip');
+      if (!tip) { tip = document.createElement('div'); tip.className = 'sltip'; s.parentElement.insertBefore(tip, s); }
+      tip.textContent = m; tip.classList.remove('show'); void tip.offsetWidth; tip.classList.add('show');
+      clearTimeout(tip._t); tip._t = setTimeout(() => tip.classList.remove('show'), 2600);
     };
-    knob.addEventListener('pointerup', end); knob.addEventListener('pointercancel', end);
+    const done = () => { SLIDING = false; setX(max(), true); fill.style.width = '100%'; s.classList.add('sldone'); try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} setTimeout(() => { act(s.dataset.slide, {}); if (PEND_RENDER) { PEND_RENDER = false; render(); } }, 200); };
+    const hint = () => { setX(46, true); setTimeout(() => setX(0, true), 260); };
+    let left0 = 0;   /* the knob follows the finger wherever she touches the bar */
+    s.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      if (locked) { why(); return; }
+      drag = true; moved = false; SLIDING = true; pid = e.pointerId; x0 = e.clientX; dx = 0;
+      left0 = s.getBoundingClientRect().left + (5 + knob.offsetWidth / 2) * sc();
+      try { s.setPointerCapture(pid); } catch (er) {}
+      e.preventDefault();
+    });
+    s.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== pid) return;
+      if (Math.abs(e.clientX - x0) / sc() > 8) moved = true;
+      if (!moved) return;
+      dx = Math.max(0, Math.min(max(), (e.clientX - left0) / sc())); setX(dx, false);
+    });
+    const end = e => {
+      if (!drag) return; drag = false;
+      try { s.releasePointerCapture(pid); } catch (er) {}
+      if (moved && dx >= max() * 0.8) done();
+      else { SLIDING = false; setX(0, true); if (!moved && e.type === 'pointerup') hint(); if (PEND_RENDER) { PEND_RENDER = false; render(); } }
+    };
+    s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end);
+    s.addEventListener('lostpointercapture', e => { if (drag) end(e); });
+    s.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); locked ? why() : done(); });
   });
 }
-
 /* ---------- Actions ---------- */
 function setStage(st) { T().p.stage = st; }
 function startResched(t) { t.p.resched = { due: Date.now() + DEMO_SECS * 1000, stage: t.p.pickedAt ? 'after' : 'before' }; toast(`${t.customer.name.split(' ')[0]} has been sent a reschedule request`); }
@@ -6413,7 +6458,7 @@ if (BOARD) {
 <script>
 {
   const phone = document.getElementById('phone');
-  const F = window.FLOWS || [];
+  const F = (window.FLOWS || []).filter(f => f.id !== 'A').concat((window.FLOWS || []).filter(f => f.id === 'A'));   /* sign-up last: the app starts on Home */
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let cur = null;
   const say = m => { const t = document.createElement('div'); t.className = 'toast'; t.style.zIndex = 61; t.textContent = m; phone.appendChild(t); setTimeout(() => t.remove(), 1600); };
@@ -6421,7 +6466,7 @@ if (BOARD) {
   phone.insertAdjacentHTML('beforeend', `
     <button class="sbtn" id="sBtn" aria-label="Open a screen" aria-expanded="false" aria-controls="sPick">S</button>
     <div class="spick" id="sPick" role="listbox" aria-label="Screens">
-      <div class="sphead"><div style="flex:1"><b>Go to screen</b><p id="sCount"></p></div><button id="sFill">Fill sample</button><button id="sReset">Reset demo</button></div>
+      <div class="sphead"><div style="flex:1"><b>Go to screen</b><p id="sCount"></p></div><button id="sReset">Reset demo</button></div>
       <input class="spq" id="sQ" type="search" placeholder="Search a screen or what it shows" aria-label="Search screens"><div class="splist" id="sList"></div>
     </div>`);
 
@@ -6516,8 +6561,7 @@ if (BOARD) {
     const [fid, i] = g.dataset.go.split(':'), f = F.find(x => x.id === fid), sc = f.screens[+i];
     cur = g.dataset.go; show(false); go(sc[1]); say(sc[0]);
   });
-  document.getElementById('sFill').addEventListener('click', () => { show(false); go([['jump', 'about'], ['fill']]); say('Sign-up filled with sample details'); });
-  document.getElementById('sReset').addEventListener('click', () => { cur = null; show(false); try { localStorage.removeItem(KEY); localStorage.removeItem(OB_KEY); } catch (e) {} go([]); say('Demo reset to the start'); });
+  document.getElementById('sReset').addEventListener('click', () => { cur = null; show(false); try { localStorage.removeItem(KEY); localStorage.removeItem(OB_KEY); } catch (e) {} go([['act', 'tab', { v: 'home' }]]); say('Demo reset · back to Home'); });
   document.addEventListener('pointerdown', e => { if (pick.classList.contains('on') && !pick.contains(e.target) && e.target !== btn) show(false); }, true);
   addEventListener('keydown', e => { if (e.key === 'Escape' && pick.classList.contains('on')) show(false); });
 }
