@@ -1985,7 +1985,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(133,0,57,.35);out
 .trcard .trnav{border-radius:0;margin:0;min-height:52px}
 
 /* 12 Dec 11:13 PM (person): sliders shorter in LENGTH (not height): 78% wide, centred */
-.foot{justify-content:center}.foot>.slider,.foot .slider{width:78%!important;flex:0 0 78%!important;margin:0 auto}
+.foot{justify-content:center}.foot>.slider,.foot .slider{width:78%!important;flex:none!important;align-self:center;margin:0 auto}
 /* slide-to-confirm: drag anywhere on the bar */
 .slider{touch-action:none;cursor:grab;outline:none}
 .slider:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--primary)}
@@ -3463,7 +3463,7 @@ function profileView() {
   const open = !!ui.aboutOpen, visitsDone = doneList().filter(t => !isCancelled(t)).length;
   const row = (act, v, i, label, val) => `<button data-act="${act}" ${v ? `data-v="${v}"` : ''}>${ic(i)}${label}<span class="val">${val || ''} ${ic('chev', 's')}</span></button>`;
   return `
-  <header class="pagetitle"><div class="grow"><h1>Profile</h1><p>Your account and settings</p></div>${sosBtn(false)}</header>
+  <header class="pagetitle"><div class="grow"><h1>Profile</h1><p>Your account and settings</p></div></header>
   <main class="content">
     <div class="card pfcard">
       <div class="pfhead">
@@ -3575,7 +3575,7 @@ const RESUME_LBL = { qc: 'Slide to start the pickup', travel: 'Slide to travel t
   payment: 'Slide to payment', profile: 'Slide to the customer profile', pfeed: 'Slide to product feedback', close: 'Slide to close the session', nopurchase: 'Slide to confirm no purchase', return: 'Slide to return inventory' };
 const PROG = { details: 3, pickup: 10, qc: 20, travel: 30, arrival: 40, verify: 50, trial: 58, basket: 70, payment: 78, close: 82, profile: 84, pfeed: 90, nopurchase: 90, return: 96 };
 const progOf = (t, st) => t.p.outcome === 'B' ? ({ profile: 70, pfeed: 82, nopurchase: 82, return: 92 }[st] || PROG[st]) : PROG[st];
-function stageOf(t) { if (RET_STATES.includes(t.status)) return 'return'; const s = t.p.stage || 'details'; if ((s === 'close' && (t.p.photos || {}).handover) || s === 'nopurchase') { if (!t.p.profileDone) return 'profile'; if (!t.p.pfDone) return 'pfeed'; } return s === 'pickup' ? 'qc' : s; }
+function stageOf(t) { if (RET_STATES.includes(t.status)) return 'return'; const s = t.p.stage || 'details'; if ((s === 'close' && (t.p.photos || {}).handover && t.p.handoverOk) || s === 'nopurchase') { if (!t.p.profileDone) return 'profile'; if (!t.p.pfDone) return 'pfeed'; } return s === 'pickup' ? 'qc' : s; }
 
 /* Step order for the ‹ back button */
 const PATH_A = ['details', 'qc', 'travel', 'arrival', 'verify', 'trial', 'basket', 'payment', 'close', 'profile', 'pfeed', 'return'];
@@ -4367,7 +4367,7 @@ function close(t) {
     ${handoverCards(t, 'hand')}
     ${createOrderCard(t)}
     ${photoCard(t, 'handover', 'Handover photo', true)}
-    ${callLink(t)}`, foot: slider('closeSession', 'Slide to return inventory', false, 'Take the handover photo first') };
+    ${callLink(t)}`, foot: slider('handoverOk', 'Slide to return inventory', !!ph && !xWait(t).length, ph ? xWaitMsg(t) : 'Take the handover photo first') };   /* the photo unlocks the slider; she slides to move on */
   /* Review screen: opens once the handover photo is taken; must be completed to close the session */
   const body = `
     <div class="card row" style="gap:12px"><img src="${ph.src}" alt="Handover photo" style="width:64px;height:48px;object-fit:cover;border-radius:8px">
@@ -5106,9 +5106,7 @@ function recoverDemo(e) {
   S = seed(); S.onboarded = true; CLOCK_OFF = S.clockOff || 0;
   for (const k of Object.keys(ui)) delete ui[k];
   Object.assign(ui, { viewStage: null, modal: null, toast: null, editAddr: false, otp: '', otpErr: false, cash: '' });
-  ui.toast = 'Something went wrong on that screen · the demo was reset';
   render();
-  setTimeout(() => { if (ui.toast && ui.toast.startsWith('Something went wrong')) { ui.toast = null; render(); } }, 2800);
 }
 function render() {
   try { renderScreen(); RENDER_FAILS = 0; } catch (e) { recoverDemo(e); }
@@ -5126,7 +5124,7 @@ function renderScreen() {
   else if (S.view === 'order' && S.tasks[S.orderId]) main = orderDetail(S.tasks[S.orderId]);
   else { S.view = 'tabs'; main = ({ home: homeView, live: liveTabView, orders: ordersView, attendance: attendanceView, money: moneyView, legal: legalView, payouts: payoutsView, profile: profileView, help: helpView }[S.tab] || homeView)(); if (S.view !== 'task') main += navBar(); /* the Ongoing tab can open a visit that already has its own nav bar */ }
   app.innerHTML = `<div class="statusbar"><span id="clock"></span><span class="sig">${ic('nav', 's')}<span class="bat"></span></span></div>`
-    + main + supportFab() + modalView() + notifView() + sosView() + instantView() + newOrderPopView() + (ui.toast ? `<div class="toast">${ic('check', 's')}${esc(ui.toast)}</div>` : '');
+    + main + supportFab() + modalView() + notifView() + sosView() + instantView() + newOrderPopView() + '';
   const c = app.querySelector('.content'); if (c) c.scrollTop = scroll;
   lastKey = key;
   document.getElementById('demoOtp').innerHTML = 'Demo · any 4-digit OTP works';
@@ -5709,6 +5707,7 @@ function act(a, d) {
     case 'payOk': t.p.pay.status = 'paid'; t.p.pay.at = Date.now(); setStage('close'); break;
     case 'retakeHandover': if (t.p.photos) delete t.p.photos.handover; break;
     case 'takeHandover': setTimeout(() => { const el = document.getElementById('ph-handover'); if (el) el.click(); }, 60); break;
+    case 'handoverOk': if (xWait(t).length || !(t.p.photos || {}).handover) break; t.p.handoverOk = true; ui.viewStage = null; break;
     case 'closeSession': if (xWait(t).length || !(t.p.photos || {}).handover) break; t.p.pfDone = true; t.completedAt = Date.now(); t.status = 'return_pending'; setStage('return'); holdForReturn(t); break;
     case 'pfSt': { const it = t.items.find(x => x.sku === d.sku); if (!it) break; const o = pfOf(t)[d.sku] = pfOf(t)[d.sku] || {}; if (pfSt(t, it) !== d.v) { o.r = ''; o.rs = []; o.o = ''; } o.st = d.v; break; }
     case 'pfPick': { const o = pfOf(t)[d.sku] = pfOf(t)[d.sku] || {}; const a = pfRs(o).slice(), k = a.indexOf(d.v); if (k >= 0) a.splice(k, 1); else a.push(d.v); o.rs = a; o.r = ''; if (!a.includes('Other')) o.o = ''; break; }
@@ -5741,7 +5740,7 @@ function act(a, d) {
       if (npt) { tk.items.forEach(it => { p.trial[it.sku] = { st: 'tried', buy: false, reason: "Didn't like texture" }; }); }
       if (i >= 7) p.link = { status: 'sent', sentAt: now, due: now + DEMO_SECS * 1000 };
       if (i >= 8) { p.link = { status: 'paid', sentAt: now, at: now }; p.pay = { status: 'paid', mode: 'upi', at: now, txn: 'WGT' + tk.id.replace(/\D/g, '') + '77' }; }
-      if (i >= 10) p.photos.handover = { src: samplePhoto(tk, 'handover'), at: now };
+      if (i >= 10) { p.photos.handover = { src: samplePhoto(tk, 'handover'), at: now }; p.handoverOk = true; }
       if (i >= 11) { p.profileDone = true; p.profile = demoProfile(); }
       if (st === 'pfeednp') { p.profileDone = true; p.profile = demoProfile(); }
       if (i >= 12) { p.pfDone = true; p.pf = pfDemo(tk); tk.status = 'return_pending'; tk.completedAt = now; }
@@ -6142,7 +6141,7 @@ function render(){
   app.innerHTML=screen==='landing'?V.landing():statusbar()+top()+V[screen]();
   bind(); update(); persist();
 }
-function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.innerHTML=ic('check','s')+esc(msg); app.appendChild(t); setTimeout(()=>t.remove(),2400); }
+function toast(msg){ /* no pop-up labels on any step */ }
 
 function bind(){
   if(screen==='landing'){
@@ -6579,6 +6578,14 @@ button,[data-act]{-webkit-touch-callout:none}
 /* slide bar keeps its own size in every footer, row or column (a 78% flex rule squashed it to 0 px tall on Beauty trial) */
 #app .foot .slider,#app .footcol .slider,#app .slider{flex:0 0 auto!important;width:min(100%,280px)!important;max-width:280px;height:52px!important;min-height:52px;margin-left:auto!important;margin-right:auto!important;align-self:center}
 #app .footcol{min-width:0}
+
+/* floating book button */
+#app .supfab{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#app .supfab.dragging{cursor:grabbing;transform:scale(1.1);box-shadow:0 12px 28px rgba(0,0,0,.3);z-index:57}
+#app .supfab.snap{transition:left .25s cubic-bezier(.2,.8,.2,1),top .25s cubic-bezier(.2,.8,.2,1)}
+
+/* no pop-up labels on any step */
+#phone .toast{display:none!important}
 </style>
 <script>
 {
@@ -6586,7 +6593,7 @@ button,[data-act]{-webkit-touch-callout:none}
   const F = (window.FLOWS || []).filter(f => f.id !== 'A').concat((window.FLOWS || []).filter(f => f.id === 'A'));   /* sign-up last: the app starts on Home */
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let cur = null;
-  const say = m => { const t = document.createElement('div'); t.className = 'toast'; t.style.zIndex = 61; t.textContent = m; phone.appendChild(t); setTimeout(() => t.remove(), 1600); };
+  const say = () => {};   /* no pop-up labels on any step */
 
   phone.insertAdjacentHTML('beforeend', `
     <button class="sbtn" id="sBtn" aria-label="Open a screen" aria-expanded="false" aria-controls="sPick">S</button>
@@ -6672,7 +6679,52 @@ button,[data-act]{-webkit-touch-callout:none}
   }
   /* run once per screen change (not on every timer tick) */
   let syncQ = false;
-  const sync = () => { if (syncQ) return; syncQ = true; requestAnimationFrame(() => { syncQ = false; place(); tint(); }); };
+
+  /* floating book button: drag it anywhere, it snaps to the nearer side and remembers where you left it; a tap still opens Learn */
+  const BOOK_KEY = 'lali_book_pos_v1';
+  let bpos = null; try { bpos = JSON.parse(localStorage.getItem(BOOK_KEY)); } catch (e) {}
+  const appBox = document.getElementById('app');
+  function placeBook() {
+    const f = appBox.querySelector('.supfab'); if (!f || !bpos || f.classList.contains('dragging')) return;
+    const H = appBox.clientHeight, W = appBox.clientWidth, size = f.offsetWidth || 48;
+    const bt = barTop() - (appBox.getBoundingClientRect().top - phone.getBoundingClientRect().top) / scl();
+    const y = Math.max(70, Math.min(bt - size - 10, bpos.y * H));
+    f.style.top = Math.round(y) + 'px'; f.style.bottom = 'auto'; f.style.right = 'auto';
+    f.style.left = (bpos.side === 'left' ? 14 : W - size - 14) + 'px';
+  }
+  {
+    let bk = null, eatClick = false;
+    document.addEventListener('pointerdown', e => {
+      const f = e.target.closest && e.target.closest('#app .supfab'); if (!f) return;
+      bk = { el: f, id: e.pointerId, sx: e.clientX, sy: e.clientY, bx: f.offsetLeft, by: f.offsetTop, moved: false };
+      try { f.setPointerCapture(e.pointerId); } catch (er) {}
+    }, true);
+    document.addEventListener('pointermove', e => {
+      if (!bk || e.pointerId !== bk.id) return;
+      const dx = (e.clientX - bk.sx) / scl(), dy = (e.clientY - bk.sy) / scl();
+      if (!bk.moved && Math.hypot(dx, dy) < 6) return;
+      if (!bk.moved) { bk.moved = true; bk.el.classList.add('dragging'); }
+      const W = appBox.clientWidth, H = appBox.clientHeight, size = bk.el.offsetWidth || 48;
+      bk.el.style.right = 'auto'; bk.el.style.bottom = 'auto';
+      bk.el.style.left = Math.max(4, Math.min(W - size - 4, bk.bx + dx)) + 'px';
+      bk.el.style.top = Math.max(4, Math.min(H - size - 4, bk.by + dy)) + 'px';
+      e.preventDefault();
+    }, true);
+    const up = e => {
+      if (!bk || e.pointerId !== bk.id) return;
+      const f = bk.el, moved = bk.moved; bk = null;
+      try { f.releasePointerCapture(e.pointerId); } catch (er) {}
+      if (!moved) return;   /* a plain tap: the app opens Learn as usual */
+      eatClick = true; setTimeout(() => { eatClick = false; }, 450);
+      const W = appBox.clientWidth, H = appBox.clientHeight, size = f.offsetWidth || 48;
+      bpos = { side: f.offsetLeft + size / 2 < W / 2 ? 'left' : 'right', y: f.offsetTop / H };
+      try { localStorage.setItem(BOOK_KEY, JSON.stringify(bpos)); } catch (er) {}
+      f.classList.remove('dragging'); f.classList.add('snap'); placeBook(); setTimeout(() => f.classList.remove('snap'), 300);
+    };
+    document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true);
+    document.addEventListener('click', e => { if (eatClick && e.target.closest && e.target.closest('#app .supfab')) { e.stopPropagation(); e.preventDefault(); eatClick = false; } }, true);
+  }
+  const sync = () => { if (syncQ) return; syncQ = true; requestAnimationFrame(() => { syncQ = false; place(); tint(); placeBook(); }); };
   new MutationObserver(sync).observe(document.getElementById('app'), { childList: true });
   addEventListener('resize', sync); sync();
 
