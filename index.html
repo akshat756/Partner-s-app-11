@@ -1906,6 +1906,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(133,0,57,.35);out
 .odcchips span{background:#f3f1ee;border-radius:7px;padding:4px 9px;font-size:12px;color:var(--ink2);font-weight:500}
 .odckv{margin-top:12px;padding:6px 12px!important;background:#fbf8f6;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .odckv .kv>b{max-width:64%}
+.odcsheet .odcgh{margin:14px 0 2px}.odcsheet .odcih+.odcgh{margin-top:4px}
 .odcih{display:flex;align-items:center;gap:8px;margin:20px 0 6px;font-size:19px;font-weight:800;color:var(--ink)}
 .odclist{display:flex;flex-direction:column}
 .odci{padding:12px 0;border-bottom:1px solid var(--line2)}
@@ -1964,7 +1965,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(133,0,57,.35);out
 .card.todo{border-color:var(--line)}
 
 .pkunq{font-size:15px;color:var(--ink2);margin:-4px 0 14px}.pkrsheet .pkuncancel{margin-top:10px}
-.pcard2 .pkskipl{margin-top:8px}.pcard2 .pkswap{margin-top:8px}.pcard2.tdswopen{flex-wrap:wrap}.tdswafter{flex:0 0 100%;padding-left:88px}.tdswb{margin-top:0}.tdswb .pimg,.tdswb .odcimg{width:44px;height:44px}
+.pcard2 .pkskipl{margin-top:8px}
+.tdkit .tdkimg{display:flex;align-items:center;justify-content:center;color:var(--ink2,#555)}.tdkit .tdkimg svg{width:30px;height:30px}.tdkit .pv{margin-top:2px}.pcard2 .pkswap{margin-top:8px}.pcard2.tdswopen{flex-wrap:wrap}.tdswafter{flex:0 0 100%;padding-left:88px}.tdswb{margin-top:0}.tdswb .pimg,.tdswb .odcimg{width:44px;height:44px}
 
 .retcard.rc2{padding:14px 14px 14px 12px;border-radius:20px}.rc2 .rc-top{gap:12px}.rc2 .rc-ic{width:48px;height:48px;border-radius:14px}.rc2 .rc-ic svg{width:28px;height:28px}
 .rc2 .rc-t{font-size:18px;font-weight:800;color:var(--primary)}.rc2 .rc-s{font-size:13px;margin-top:3px}
@@ -1984,8 +1986,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(133,0,57,.35);out
   background-size:120px 60px,26px 26px,26px 26px,100% 100%,100% 100%;background-position:30px 20px,0 0,0 0,0 0,0 0;background-repeat:no-repeat,repeat,repeat,no-repeat,no-repeat}
 .trcard .trnav{border-radius:0;margin:0;min-height:52px}
 
-/* 12 Dec 11:13 PM (person): sliders shorter in LENGTH (not height): 78% wide, centred */
-.foot{justify-content:center}.foot>.slider,.foot .slider{width:78%!important;flex:none!important;align-self:center;margin:0 auto}
 /* slide-to-confirm: drag anywhere on the bar */
 .slider{touch-action:none;cursor:grab;outline:none}
 .slider:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--primary)}
@@ -2003,6 +2003,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(133,0,57,.35);out
 .slider .knob{width:42px!important;height:42px!important;top:5px!important;left:5px!important}
 .slider .lbl{padding-left:40px!important;font-size:13.5px!important}
 .foot:has(> .slider){justify-content:center}
+/* 12 Dec 11:13 PM (person): sliders shorter in LENGTH (not height): 78% wide, centred */
+.foot{justify-content:center}.foot>.slider,.foot .slider{width:78%!important;flex:none!important;align-self:center;margin:0 auto}
+
+.supfab{cursor:grab;user-select:none;-webkit-user-select:none}.supfab.drag{cursor:grabbing;transform:scale(1.08);box-shadow:0 10px 24px rgba(0,0,0,.24)}
+
+.tag.paidtag,.odcchips .odcpaid{background:#e6f0e8!important;color:#1f6b3a!important;font-weight:800;display:inline-flex;align-items:center;gap:4px}.tag.paidtag svg,.odcpaid svg{width:12px;height:12px;stroke-width:2.6}
+.paidbar{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 2px;min-height:44px;border-radius:14px;background:#e3f1e5;color:#1d5e33;font-size:17px;font-weight:800}.paidbar .paidic{width:22px;height:22px}.paidtag .paidic,.odcpaid .paidic{width:15px;height:15px;margin-right:4px;flex:none}.tag.paidtag,.odcchips .odcpaid{display:inline-flex;align-items:center;background:#e3f1e5;color:#1d5e33}
+.tag.paidtag{font-size:15px!important;font-weight:800!important;padding:6px 12px 6px 9px!important;border-radius:12px!important;line-height:1.2;margin-top:2px}.tag.paidtag .paidic{width:19px;height:19px;margin-right:6px}.odcchips .odcpaid{font-size:14px;font-weight:800;padding:5px 11px 5px 8px}.odcchips .odcpaid .paidic{width:17px;height:17px;margin-right:5px}
 </style>
 </head>
 <body>
@@ -2022,7 +2030,7 @@ const REAL_NOW = Date.now.bind(Date);
 let CLOCK_OFF = 0;
 Date.now = () => REAL_NOW() + CLOCK_OFF;
 const DEMO_START = [7, 30];
-const KEY = 'lali_partner_mobile_v28';   /* new key: progress saved by older versions is not loaded, so old data can't break new screens */
+const KEY = 'lali_partner_mobile_v29';   /* new key: progress saved by older versions is not loaded, so old data can't break new screens */
 const OB_KEY = 'wingit_onboard_v1';
 /* Board mode: the screen board opens this file in an iframe whose name is {board:1, steps:[…]}. Nothing is saved or restored, the phone chrome is hidden, and the steps put the app on one exact screen. */
 const BCFG = (() => { try { const c = JSON.parse(window.name); return c && c.board ? c : null; } catch (e) { return null; } })();
@@ -2756,7 +2764,9 @@ const initials = n => n.replace(/[·.]/g, ' ').split(/\s+/).filter(Boolean).map(
 const addrText = t => `${esc(t.address.line1)}, ${esc(t.address.area)}${t.address.landmark ? `<br><span class="muted xs">Landmark: ${esc(t.address.landmark)}</span>` : ''}`;
 const eta = t => t.pickupAt + (15 + t.travelMins) * MIN;
 const T = () => S.tasks[S.taskId];
-const all = () => S.order.map(id => expandShades(S.tasks[id]));
+const all = () => S.order.map(id => noBuyTester(expandShades(S.tasks[id])));
+/* 15 Dec: To buy products are already paid, so no tester is carried for them (person) */
+function noBuyTester(t) { if (!t || !t.items || t.status === 'cancelled') return t; t.items.forEach(i => { if (i.tester && grpOf(t, i) === 'buy') { i.grp = 'buy'; i.tester = 0; } }); return t; }
 /* 12 Dec: each shade of a multi-shade product is its own SKU / line item (e.g. M1 -> M1s1..M1s5) */
 function shadeSku(base, k) {
   const id = base + 's' + (k + 1);
@@ -3641,10 +3651,15 @@ function orderDetailsSheet(m) {
       <div class="kv"><span>Appointment time</span><b>${fmtDay(t.apptAt)}, ${fmtT(t.apptAt)} – ${fmtT(t.apptEnd)}</b></div>
     </div>
     <div class="odcih">Items (${items.length})</div>
-    <div class="odclist">${items.map(i => { const s = SKU[i.sku], sz = size(s), sh = shade(s); const tS = partSt(t, i.sku, 'tester') === 'na', pS = partSt(t, i.sku, 'sealed') === 'na', fr = i.swapFrom && SKU[i.swapFrom];
+    ${[['buy', 'To buy'], ['try', 'To try &amp; buy'], ['added', 'Added for you']].map(([g, l]) => { const a = items.filter(i => grpOf(t, i) === g); return a.length ? `<div class="tbh odcgh"><b>${l}</b><span class="tbc">${a.length}</span></div><div class="odclist">${a.map(i => { const s = SKU[i.sku], sz = size(s), sh = shade(s); const tS = partSt(t, i.sku, 'tester') === 'na', pS = partSt(t, i.sku, 'sealed') === 'na', fr = i.swapFrom && SKU[i.swapFrom];
       const on = fr && (ui.swOpen || {})['odc:' + i.sku];
-      return `<div class="odci${pS ? ' odcoff' : ''}${on ? ' pkswopen' : ''}">${img(i.sku)}<div class="grow"><div class="odcn">${esc(s.brand)} ${esc(s.name)}</div><div class="odcchips"><span>Qty: ${i.sealed || 1}</span>${sh ? `<span>${esc(sh)}</span>` : ''}${sz ? `<span>${esc(sz)}</span>` : ''}${pS ? '<span class="odcno">Proceed without product</span>' : tS ? '<span class="odcno">Proceed without tester</span>' : ''}</div>${fr ? `<div class="pkswap"><button class="pkswt pksbtn" data-act="swOpen" data-sku="odc:${i.sku}" aria-expanded="${!!on}">${ic('return', 's')} Swapped<span style="display:inline-flex;transform:rotate(${on ? 270 : 90}deg)">${ic('chev', 's')}</span></button></div>` : ''}</div></div>${on ? `<div class="odcswafter"><div class="pkswb">${img(i.swapFrom)}<div class="grow"><div class="xs muted">Swapped product</div><div class="small b">${esc(fr.brand)} ${esc(fr.name)}</div><div class="xs muted">${esc((fr.variant || '').replace(/ – /g, ' · '))}</div></div></div></div>` : ''}`; }).join('')}</div>
+      return `<div class="odci${pS ? ' odcoff' : ''}${on ? ' pkswopen' : ''}">${img(i.sku)}<div class="grow"><div class="odcn">${esc(s.brand)} ${esc(s.name)}</div><div class="odcchips"><span>Qty: ${i.sealed || 1}</span>${sh ? `<span>${esc(sh)}</span>` : ''}${sz ? `<span>${esc(sz)}</span>` : ''}${isPaid(t, i.sku) ? `<span class="odcpaid">${paidIc()}Paid</span>` : ''}${pS ? '<span class="odcno">Proceed without product</span>' : tS ? '<span class="odcno">Proceed without tester</span>' : ''}</div>${fr ? `<div class="pkswap"><button class="pkswt pksbtn" data-act="swOpen" data-sku="odc:${i.sku}" aria-expanded="${!!on}">${ic('return', 's')} Swapped<span style="display:inline-flex;transform:rotate(${on ? 270 : 90}deg)">${ic('chev', 's')}</span></button></div>` : ''}</div></div>${on ? `<div class="odcswafter"><div class="pkswb">${img(i.swapFrom)}<div class="grow"><div class="xs muted">Swapped product</div><div class="small b">${esc(fr.brand)} ${esc(fr.name)}</div><div class="xs muted">${esc((fr.variant || '').replace(/ – /g, ' · '))}</div></div></div></div>` : ''}`; }).join('')}</div>` : ''; }).join('')}
   </div></div>`;
+}
+/* 15 Dec (person): Hygiene kit and Pour kit listed on Task details too, like Pick items */
+function kitCard(t, m) {
+  const na = (t.p.kitNA || {})[m.id], sw = (t.p.kitSwap || {})[m.id];
+  return `<div class="pcard pcard2 tdkit"><div class="pimg nf tdkimg">${ic('bag')}</div><div class="pmid"><div class="pb">${esc(m.name)}</div><div class="pv">${esc(m.sub || '')}</div>${na ? `<div class="pkskipl">${ic('check', 's')}<div><div>Proceed without this kit</div><div class="pkskips">Confirmed by La&amp;Li</div></div></div>` : sw ? `<div class="pkswap"><span class="pkswt pksbtn">${ic('return', 's')} Swapped</span></div>` : ''}</div></div>`;
 }
 function prodCard(i, k, tid, t) {
   const s = SKU[i.sku], im = PIMG[s.brand + '|' + s.name];
@@ -3686,7 +3701,7 @@ function details(t) {
     ${cancelBanner(t)}
     ${profile}
     <div class="prhead"><span>Products to carry</span><span class="prcount">${(n => `${n} item${n === 1 ? '' : 's'}`)(t.items.reduce((c, i) => c + Math.max(1, shadesOf(i.sku).list.length), 0))}</span></div>
-    ${grpBoxes(t, t.items, i => prodCard(i, t.items.indexOf(i), t.id, t))}
+    ${grpBoxes(t, t.items, i => prodCard(i, t.items.indexOf(i), t.id, t), null, manifest(t).filter(m => m.kit).map(m => kitCard(t, m)))}
     ${orderDetailsCard(t)}
     ${callLink(t)}
     ${p_cancelLink(t)}`;
@@ -3836,7 +3851,7 @@ function qcRow(t, m) {
   const swB = swOn ? `<div class="pkswafter"><div class="pkswb"><div class="pkbrand pkbsm">${esc(initials(swO.brand))}</div><div class="grow"><div class="xs muted">Swapped product</div><div class="small b">${esc(swO.brand)} ${esc(swO.name)}</div><div class="xs muted">${esc((swO.variant || '').replace(/ – /g, ' · '))}</div></div></div></div>` : '';
   return `<div data-row="${m.id}" class="prow pkrow ${na ? 'na' : ''}${qcRowDone(t, m) && !na ? ' pkdone' : ''}${swOn ? ' pkswopen' : ''}">
       <div class="pkbrand">${esc(initials(s.brand))}</div>
-      <div class="grow"><div class="pkname">${esc(m.name)}</div><div class="pkvar">${esc((m.sub || '').replace(/ – /g, ' · '))}</div>${extraTag(i) ? `<div class="tags">${extraTag(i)}</div>` : ''}
+      <div class="grow"><div class="pkname">${esc(m.name)}</div><div class="pkvar">${esc((m.sub || '').replace(/ – /g, ' · '))}</div>${extraTag(i) || isPaid(t, i.sku) ? `<div class="tags">${extraTag(i)}${isPaid(t, i.sku) ? paidTag() : ''}</div>` : ''}
         
         <div class="pkbtns">${i.tester ? (tNA ? pkOff('Tester') : pkBox(!!tst[m.id], 'tstCheck', m.id, 'Tester', broken, pkRep(p, m.id + ':t'))) : ''}${pNA ? pkOff('Product') : pkBox(ok, 'check', m.id, 'Product', broken, pkRep(p, m.id + ':p'))}</div>${brk}${tNA || pNA ? `<div class="pkskipl">${ic('check', 's')}<div><div>Proceed without ${tNA && pNA ? 'this item' : tNA ? 'the tester' : 'the product'}</div><div class="pkskips">Confirmed by La&amp;Li</div></div></div>` : ''}${pkRepLine(p, m.id, !!tst[m.id] || tNA, ok || pNA)}${swT}
       </div>${pkRepBtn(t, m)}
@@ -4014,9 +4029,15 @@ const isBuyV = x => x === 'buy' || x === 'decant' || x === 'buyq';
 /* keep the old per-product fields (st, buy, qty) in step with the per-shade marks */
 /* Freebie (an Added for you kind): no Buying / Not Buying, always goes to the customer at no charge */
 const isFree = (t, sku) => { const it = t.items.find(x => x.sku === sku); return !!it && addKind(it) === 'free'; };
+/* 15 Dec (person): To buy items are already paid: no Buying / Not Buying, just a green Paid tag (trial, Order details, Pick items, basket, handover) */
+const isPaid = (t, sku) => { const it = t.items.find(x => x.sku === sku); return !!it && grpOf(t, it) === 'buy'; };
+/* 15 Dec (person's image): filled green check circle + bold dark green Paid */
+const paidIc = () => `<svg class="paidic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3e9a5f"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const paidTag = () => `<span class="tag paidtag">${paidIc()}Paid</span>`;
+const paidBar = () => `<div class="paidbar">${paidIc()}Paid</div>`;
 function syncTrial(t, i) {
   const e = t.p.trial[i.sku] = t.p.trial[i.sku] || {}, S_ = shadesOf(i.sku), sh = S_.list;
-  if (isFree(t, i.sku)) { e.sh = {}; sh.forEach((_, k) => { e.sh[k] = k === S_.ord ? 'buy' : 'nobuy'; }); }
+  if (isFree(t, i.sku) || isPaid(t, i.sku)) { e.sh = {}; sh.forEach((_, k) => { e.sh[k] = k === S_.ord ? 'buy' : 'nobuy'; }); }
   /* older data: a bought product buys its ordered shade, anything else is Not purchasing */
   if (!e.sh && e.st) { e.sh = {}; sh.forEach((_, k) => { e.sh[k] = 'nobuy'; }); if (e.buy) e.sh[S_.ord] = 'buy'; }
   e.sh = e.sh || {};
@@ -4031,17 +4052,17 @@ function syncTrial(t, i) {
   e.st = e.buy ? 'tried' : 'nottried';
   return e;
 }
-const trialOk = (t, i) => { if (fullyNA(t, i)) return true; if (isFree(t, i.sku)) return true; if (!sealedAvail(t, i)) return true; t.p.trial = t.p.trial || {}; const e = syncTrial(t, i); if (e.np) return true; /* every shade needs Buying or Not Buying */ return shadesOf(i.sku).list.every((_, k) => e.sh[k] === 'buy' || e.sh[k] === 'decant' || e.sh[k] === 'nobuy'); };
+const trialOk = (t, i) => { if (fullyNA(t, i)) return true; if (isFree(t, i.sku) || isPaid(t, i.sku)) return true; if (!sealedAvail(t, i)) return true; t.p.trial = t.p.trial || {}; const e = syncTrial(t, i); if (e.np) return true; /* every shade needs Buying or Not Buying */ return shadesOf(i.sku).list.every((_, k) => e.sh[k] === 'buy' || e.sh[k] === 'decant' || e.sh[k] === 'nobuy'); };
 /* Trial groups (shown in the order To buy · To try & buy · Added for you): To try & buy · Added for you · To buy (demo: last item = To buy, the one before = Added for you) */
 const grpOf = (t, i) => { if (i.grp) return i.grp; const n = t.items.length, k = t.items.indexOf(i); if (n >= 3 && k === n - 1) return 'buy'; if (n >= 4 && k === n - 2) return 'added'; return 'try'; };
 /* Same two boxes on Task details, Pick items and Beauty trial */
-function grpBoxes(t, list, row, wrap) {
+function grpBoxes(t, list, row, wrap, kits) {
   const G = g => list.filter(x => grpOf(t, x.i || x) === g), tr = G('try'), ad = G('added'), by = G('buy'), w = wrap || (h => h);
   const hd = (l, n, x) => `<div class="tbh${x ? ' tbh2' : ''}"><b>${l}</b><span class="tbc">${n}</span></div>`;
   const nn = a => a.filter(x => !x.dk).reduce((c, x) => c + Math.max(1, shadesOf((x.i || x).sku).list.length), 0); /* one per shade; pour kit rows not counted */
   /* 12 Dec order (person): To buy, then To try & buy, then Added for you */
   /* 12 Dec 10:51 PM (person): all three groups in ONE box */
-  return by.length || tr.length || ad.length ? `<div class="tbox tone">${by.length ? hd('To buy', nn(by)) + w(by.map(row).join('')) : ''}${tr.length ? hd('To try &amp; buy', nn(tr), by.length) + w(tr.map(row).join('')) : ''}${ad.length ? hd('Added for you', nn(ad), by.length || tr.length) + w(ad.map(row).join('')) : ''}</div>` : '';
+  return by.length || tr.length || ad.length ? `<div class="tbox tone">${by.length ? hd('To buy', nn(by)) + w(by.map(row).join('')) : ''}${tr.length ? hd('To try &amp; buy', nn(tr), by.length) + w(tr.map(row).join('')) : ''}${ad.length ? hd('Added for you', nn(ad), by.length || tr.length) + w(ad.map(row).join('')) : ''}${kits && kits.length ? hd('Kit', kits.length, 1) + kits.join('') : ''}</div>` : '';
 }
 const DECANT_CATS = ['Skin care', 'Hair care', 'Fragrance', 'Body care'];
 const trialOpts = (sku, g) => g !== 'buy' && DECANT_CATS.includes(SKU[sku].cat) ? [['buyq', 'Buying'], ['nobuy', 'Not Buying']] : [['buy', 'Buying'], ['nobuy', 'Not Buying']];
@@ -4064,7 +4085,7 @@ function trial(t) {
     const s = SKU[i.sku], e = p.trial[i.sku] || {}, q = qtyOf(t, i.sku), S_ = shadesOf(i.sku), sh = S_.list, many = sh.length > 1;
     if (fullyNA(t, i)) return `<div class="card na"><div class="row top">${thumb(i.sku, true)}<div class="grow"><div class="b nm">${esc(s.brand)}</div><div class="small nm">${esc(s.name)}</div><div class="xs muted">${esc(s.variant)}</div>
       <div class="tags"><span class="tag bad">Not available at pickup</span></div></div></div></div>`;
-    const noTester = !hasTester(t, i), noSealed = !sealedAvail(t, i), st = e.sh || {}, free = isFree(t, i.sku);
+    const noTester = !hasTester(t, i), noSealed = !sealedAvail(t, i), st = e.sh || {}, free = isFree(t, i.sku), paid = isPaid(t, i.sku);
     const cnt = { tried: 0, nottried: 0, buy: 0, pend: 0 }; sh.forEach((_, k) => { st[k] ? cnt[st[k]]++ : cnt.pend++; });
     const ok = isOk(i), open = !p.npAll, all = cnt.pend === 0;
     const size = (s.variant.match(/\d+(\.\d+)?\s?(ml|g)\b/) || [s.cat])[0];
@@ -4079,11 +4100,10 @@ function trial(t) {
     return `<div class="card tcard ${ok ? 'cdone' : 'todo'}${q ? ' buying' : ''}" id="tr-${i.sku}">
       <button class="thead" data-sku="${i.sku}" tabindex="-1" style="cursor:default">${thumb(i.sku, true)}
         <span class="grow"><b class="tnm">${esc(s.name)}</b><span class="xs muted tsub">${esc(s.brand)} · ${esc(s.shadeOf ? s.variant : size)}</span>
-          <span class="tags">${e.np ? '<span class="tag">Not Buying</span>' : ''}${many ? `<span class="tag shades">${sh.length} shades</span>` : ''}${noSealed ? '<span class="tag bad">Sealed not available</span>' : ''}${i.extra ? '<span class="tag dark">Extra</span>' : ''}${q && !free ? `<span class="tag ok">${ic('check', 's')} Buying ×${q}</span>` : ''}</span></span>
+          <span class="tags">${e.np ? '<span class="tag">Not Buying</span>' : ''}${many ? `<span class="tag shades">${sh.length} shades</span>` : ''}${noSealed ? '<span class="tag bad">Sealed not available</span>' : ''}${i.extra ? '<span class="tag dark">Extra</span>' : ''}${paid ? '' : q && !free ? `<span class="tag ok">${ic('check', 's')} Buying ×${q}</span>` : ''}</span></span>
         <span class="vcol"><b class="small">${free ? 'Free' : money(s.price)}</b></span></button>
       ${i.swapFrom ? (() => { const o = SKU[i.swapFrom], on = (ui.swOpen || {})[i.sku]; return `<div class="swdd${on ? ' on' : ''}"><button class="swddh" data-act="swOpen" data-sku="${i.sku}" aria-expanded="${!!on}"><span class="pkswt">${ic('return', 's')} Swapped item</span><span class="grow"></span><span class="swddv">${on ? 'Hide' : 'Swapped by'}<span style="display:inline-flex;transform:rotate(${on ? 270 : 90}deg)">${ic('chev', 's')}</span></span></button>${on ? `<div class="swddb">${thumb(i.swapFrom)}<div class="grow"><div class="xs muted">Original product</div><div class="small b">${esc(o.brand)} ${esc(o.name)}</div><div class="xs muted">${esc((o.variant || '').replace(/ – /g, ' · '))}</div></div></div>` : ''}</div>`; })() : ''}
-      ${noTester ? `<div class="xs mt" style="color:var(--bad)">Tester wasn't available at pickup, so she can't try this.</div>` : ''}
-      ${open && !free ? `<div class="shlist${many ? '' : ' single'}">${rows}</div>` : ''}
+      ${open && !free && !paid ? `<div class="shlist${many ? '' : ' single'}">${rows}</div>` : ''}${paid ? paidBar() : ''}
       ${open ? decide : ''}
     </div>`;
   };
@@ -4119,7 +4139,7 @@ function basket(t) {
     const size = (s.variant.match(/\d+(\.\d+)?\s?(ml|g)\b/) || [s.cat])[0];
     /* shade products: the shade she is buying is shown as a swatch + name, not buried in the variant text */
     const shade = many && buys.length ? shadePills(buys) : '';
-    return `<div class="prow">${thumb(i.sku)}<div class="grow"><div class="b small">${esc(s.brand)} ${esc(s.name)}</div><div class="xs muted">${many && buys.length ? esc(size) : esc(s.variant)}${isFree(t, i.sku) ? '' : ` · ${money(s.price)} each`}</div>${shade}${isFree(t, i.sku) ? '<div class="bshades"><span class="bshade dcpill"><b>Freebie</b></span></div>' : ''}
+    return `<div class="prow">${thumb(i.sku)}<div class="grow"><div class="b small">${esc(s.brand)} ${esc(s.name)}</div><div class="xs muted">${many && buys.length ? esc(size) : esc(s.variant)}${isFree(t, i.sku) ? '' : ` · ${money(s.price)} each`}</div>${shade}${isFree(t, i.sku) ? '<div class="bshades"><span class="bshade dcpill"><b>Freebie</b></span></div>' : ''}${isPaid(t, i.sku) ? `<div class="tags">${paidTag()}</div>` : ''}
       <div class="row mt" style="justify-content:flex-end"><b>${isFree(t, i.sku) ? money(0) : money(s.price * i.qty)}</b></div></div><b class="pqty">×${i.qty}</b></div>${decantRow(t, i.sku)}`;
   }).join('');
   const waiting = l ? `
@@ -4178,7 +4198,7 @@ const decantRow = (t, sku, hand) => { const n = decantN(t, sku); if (!n) return 
   return `<div class="prow dcrow">${thumb(sku)}<div class="grow small"><div class="${hand ? '' : 'b '}small">${hand ? `<b>${esc(s.brand)}</b>` : esc(s.brand)} ${esc(s.name)}</div><div class="bshades${hand ? ' sm' : ''}"><span class="bshade dcpill"><b>With pour</b></span></div></div><b${hand ? '' : ' class="pqty"'}>×${n}</b></div>`; };
 /* demo: amount already paid = the To buy products, paid when she booked (placeholder until defined) */
 const amtPaid = t => t.p.prepaid != null ? t.p.prepaid : Math.round(selected(t).filter(i => { const it = t.items.find(x => x.sku === i.sku); return it && grpOf(t, it) === 'buy'; }).reduce((a, i) => a + SKU[i.sku].price * i.qty, 0) * 0.9);
-const handoverRow = (sku, q, pills = '') => `<div class="prow">${thumb(sku)}<div class="grow small"><b>${esc(SKU[sku].brand)}</b> ${esc(SKU[sku].name)}<div class="xs muted">${esc(SKU[sku].variant)}</div>${pills}</div><b>×${q}</b></div>`;
+const handoverRow = (sku, q, pills = '') => `<div class="prow">${thumb(sku)}<div class="grow small"><b>${esc(SKU[sku].brand)}</b> ${esc(SKU[sku].name)}<div class="xs muted">${esc(SKU[sku].variant)}</div>${pills}${T() && isPaid(T(), sku) ? `<div class="tags">${paidTag()}</div>` : ''}</div><b>×${q}</b></div>`;
 function handoverCards(t, kind) {
   const ex = paidExtras(t), n = units(t) + ex.reduce((a, x) => a + x.n, 0);
   const hn = units(t) + selected(t).reduce((a, i) => a + decantN(t, i.sku), 0); /* products + decants */
@@ -5114,6 +5134,7 @@ function render() {
 function renderScreen() {
   SLIDING = false; PEND_RENDER = false;   /* never hold a redraw back: every tap shows at once */
   if (!S.onboarded) { OB.render(); paintJump(); save(); return; }
+  all();
   const app = document.getElementById('app'); const mk = ui.modal ? [ui.modal.type, ui.modal.step || '', ui.modal.sheet ? 1 : 0, ui.modal.tid || '', ui.modal.sku || ''].join(':') : '';
   app.className = mk && mk === ui.lastMk ? 'noanim' : ''; ui.lastMk = mk;
   const prev = app.querySelector('.content');
@@ -5130,7 +5151,7 @@ function renderScreen() {
   document.getElementById('demoOtp').innerHTML = 'Demo · any 4-digit OTP works';
   paintJump();
   if (ui.jumpTodo) { ui.jumpTodo = false; const el = app.querySelector('.card.todo'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 950); } }
-  bindSliders(); learnSync(); tick(); save();
+  bindSliders(); bindFab(); learnSync(); tick(); save();
 }
 function tick() {
   const now = Date.now();
@@ -5226,6 +5247,22 @@ function nudge(sl, keep) {
   if (el) { el.classList.add('needhl'); if (!BOARD) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
   try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
   if (!keep) setTimeout(() => { sl && sl.classList.remove('nshake'); if (el) el.classList.remove('nshake', 'needhl'); }, 1600);
+}
+/* 14 Dec (person): book button can be dragged anywhere on the screen; position kept in S.fabPos */
+function bindFab() {
+  const f = document.querySelector('.supfab'); if (!f) return;
+  const box = f.offsetParent; if (!box) return;
+  const clamp = (x, y) => [Math.max(6, Math.min(box.clientWidth - f.offsetWidth - 6, x)), Math.max(6, Math.min(box.clientHeight - f.offsetHeight - 6, y))];
+  const place = (x, y) => { f.style.left = x + 'px'; f.style.top = y + 'px'; f.style.right = 'auto'; f.style.bottom = 'auto'; };
+  if (S.fabPos) { const [x, y] = clamp(S.fabPos.x, S.fabPos.y); place(x, y); }
+  let st = null, moved = false;
+  f.style.touchAction = 'none';
+  f.addEventListener('pointerdown', e => { st = { px: e.clientX, py: e.clientY, x: f.offsetLeft, y: f.offsetTop }; moved = false; f.setPointerCapture(e.pointerId); });
+  f.addEventListener('pointermove', e => { if (!st) return; const dx = (e.clientX - st.px) / SCALE, dy = (e.clientY - st.py) / SCALE;
+    if (!moved && Math.hypot(dx, dy) < 6) return; moved = true; f.classList.add('drag'); const [x, y] = clamp(st.x + dx, st.y + dy); place(x, y); });
+  const end = () => { if (!st) return; st = null; f.classList.remove('drag'); if (moved) { S.fabPos = { x: f.offsetLeft, y: f.offsetTop }; save(); } };
+  f.addEventListener('pointerup', end); f.addEventListener('pointercancel', end);
+  f.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } });
 }
 function bindSliders() {
   if (ui.pkNudge && Date.now() - ui.pkNudge < 1500) { ui.pkNudge = 0; setTimeout(() => { const el = (ui.pkNudgeRow && document.querySelector(`.pkrow[data-row="${ui.pkNudgeRow}"]`)) || document.querySelector('.pkwait') || document.querySelector('.card.photo'); ui.pkNudgeRow = ''; if (el) { el.classList.remove('nshake'); void el.offsetWidth; el.classList.add('nshake', 'needhl'); if (!BOARD) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => el.classList.remove('nshake', 'needhl'), 1600); } try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} }, 40); }
@@ -6350,6 +6387,7 @@ if (BOARD) {
       ['Added for you · Freebie', J('details', ['act', 'addKind', { v: 'free' }], ['scroll', '.tbox', 'start']), 'Every Added for you product carries one tag: Freebie, Pour or Tester + product · same tag on Task details and Pick items (not on Beauty trial)'],
       ['Added for you · Pour', J('details', ['act', 'addKind', { v: 'pour' }], ['scroll', '.tbox', 'start'])],
       ['Added for you · Tester + product', J('details', ['act', 'addKind', { v: 'tester' }], ['scroll', '.tbox', 'start'])],
+      ['Task details · kits', J('details', ['scroll', '.tdkit', 'center']), 'Hygiene kit and Pour kit listed under Kit at the end of the box · no Learn option on kits'],
     ] },
     { id: 'D', title: 'Order journey · she buys', sub: 'Pick items → travel → arrival → verify → trial → basket → payment → handover → customer profile (optional) → product feedback (optional) → return inventory → session feedback (optional)', screens: [
       ['Task details', J('details')],
@@ -6378,7 +6416,7 @@ if (BOARD) {
       ['2 · Travel to customer', J('travel', ['scroll', '.instrcard']), 'The customer\'s instruction (for example Do not ring the bell) shows in a plain card right under the address and Navigate button'],
       ['3 · Arrival selfie', J('arrival'), 'The same plain instruction card sits under the selfie at the door'],
       ['4 · Verify customer', J('verify')],
-      ['5 · Beauty trial', J('trial'), 'One box: To buy, To try & buy, Added for you · Buying / Not Buying on every product (every shade on shade products)'],
+      ['5 · Beauty trial', J('trial'), 'One box: To buy, To try & buy, Added for you · To buy products are paid (green Paid tag, no buttons) · Buying / Not Buying on every other product line'],
       ['5 · Beauty trial · swapped item', J('trial', ['act', 'swapDemo', {}], ['scroll', '.swdd', 'center']), 'An item La&Li swapped at pickup shows as the new product with a green Swapped item bar · the original product is closed in a dropdown (Swapped by)'],
       ['5 · Beauty trial · swapped item · dropdown open', J('trial', ['act', 'swapDemo', {}], ['act', 'swOpen', { sku: 'M3s1' }], ['scroll', '.swdd', 'center']), 'Open the dropdown to see the original product'],
       ['5 · Beauty trial · Order details sheet', J('trial', ['act', 'toggleOrderInfo']), 'Order details row is on every journey screen (Pick items to Return inventory) · tap opens a bottom sheet: Order ID, customer, location, expected arrival and Items (N) with photo, Qty, shade and size · no prices'],
@@ -6430,6 +6468,13 @@ if (BOARD) {
       ['Session feedback · 5 stars (optional)', J('feedback', ['act', 'rate', { v: 5 }], ['scroll', 'end']), 'Both What went best and What went wrong show for any rating · optional'],
       ['Session feedback · low rating (optional)', J('feedback', ['act', 'rate', { v: 2 }], ['scroll', 'end']), 'Same two lists as 5 stars · all optional'],
       ['Learn sheet · orders list', J('trial', ['act', 'learnOpen', { v: 'sheet' }])],
+    ] },
+    { id: 'S', title: 'To buy · already paid', sub: 'To buy products are paid before the visit: no Buying / Not Buying, just a green Paid tag on Beauty trial, Order details, Pick items, Final basket and Handover', screens: [
+      ['5 · Beauty trial · To buy is paid', J('trial', ['scroll', '.paidbar', 'center']), 'To buy products show a full-width green Paid bar · price stays · no Buying / Not Buying buttons · they never block the slider'],
+      ['Order details · Paid', J('trial', ['act', 'toggleOrderInfo'], ['scroll', '.odcpaid', 'center']), 'Order details sheet: items grouped To buy, To try & buy, Added for you · the To buy product carries the Paid chip'],
+      ['1 · Pick items · Paid', J('qc', ['scroll', '.pkrow .paidtag', 'center']), 'Pick items: the To buy row shows the Paid tag under its name · no tester for To buy, only the Product tick'],
+      ['6a · Final basket · Paid', J('basket', ['scroll', '.paidtag', 'center']), 'Final basket: the paid product is listed with its price and the Paid tag'],
+      ['6d · Handover photo · Paid', J('close', ['scroll', '.paidtag', 'center']), 'Handover: the paid product carries the Paid tag in the hand-over list'],
     ] },
     { id: 'H', title: 'Payment', sub: 'How the customer pays', screens: [
       ['6a · Final basket', J('basket')],
