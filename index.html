@@ -2011,6 +2011,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(133,0,57,.35);out
 .tag.paidtag,.odcchips .odcpaid{background:#e6f0e8!important;color:#1f6b3a!important;font-weight:800;display:inline-flex;align-items:center;gap:4px}.tag.paidtag svg,.odcpaid svg{width:12px;height:12px;stroke-width:2.6}
 .paidbar{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 2px;min-height:44px;border-radius:14px;background:#e3f1e5;color:#1d5e33;font-size:17px;font-weight:800}.paidbar .paidic{width:22px;height:22px}.paidtag .paidic,.odcpaid .paidic{width:15px;height:15px;margin-right:4px;flex:none}.tag.paidtag,.odcchips .odcpaid{display:inline-flex;align-items:center;background:#e3f1e5;color:#1d5e33}
 .tag.paidtag{font-size:15px!important;font-weight:800!important;padding:6px 12px 6px 9px!important;border-radius:12px!important;line-height:1.2;margin-top:2px}.tag.paidtag .paidic{width:19px;height:19px;margin-right:6px}.odcchips .odcpaid{font-size:14px;font-weight:800;padding:5px 11px 5px 8px}.odcchips .odcpaid .paidic{width:17px;height:17px;margin-right:5px}
+.ongfloat{flex:0 0 auto;display:flex;align-items:center;gap:12px;margin:0 12px 8px;padding:11px 12px;border-radius:16px;background:var(--primary);color:#fff;border:0;text-align:left;font:inherit;box-shadow:0 8px 22px rgba(133,0,57,.28);position:relative;z-index:3;cursor:pointer}
+.ongfloat .ongic{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.ongfloat .ongl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:rgba(255,255,255,.75);font-weight:600}
+.ongfloat b{display:block;font-size:15px;font-weight:800;color:#fff;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ongfloat .grow{min-width:0}
+.ongfloat .onggo{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.ongfloat+.nav{border-top:0}
+.supfab.og{bottom:152px}
 </style>
 </head>
 <body>
@@ -3072,7 +3080,11 @@ function navBar() {
       <span class="livego">${ic('chev', 's')}</span>
       <span class="liveprog"><span style="width:${Math.round(((stepN || 1) / 7) * 100)}%"></span></span></button>` : '';
   const going = !!ongoingTask();
-  return `<nav class="nav">${tabs.map(([k, l, i, n]) => k === 'emg' ? `<button class="navemg" data-act="sosStart" aria-label="Emergency"><span class="emgdot">${ic('shield', 'l')}</span>Emergency</button>` : `<button class="${k === 'live' && going && S.tab !== 'live' ? 'run ' : ''}${S.tab === k || (k === 'help' && false) ? 'on' : ''}" data-act="tab" data-v="${k}">${ic(i, 'l')}${n ? `<span class="badge">${n}</span>` : ''}${l}</button>`).join('')}</nav>`;
+  /* 17 Dec (person): on Home, Payouts and Profile during an order, a floater above the nav opens the ongoing order */
+  const og = S.view === 'tabs' && ['home', 'payouts', 'profile'].includes(S.tab) ? ongoingTask() : null;
+  const ogTitle = og ? ((TITLES[stageOf(og)] || [])[0] || 'Order in progress') : '';
+  const floater = og ? `<button class="ongfloat" data-act="tab" data-v="live" aria-label="Open ongoing order"><span class="ongic">${ic(stageOf(og) === 'return' ? 'return' : 'nav', 's')}</span><span class="grow"><span class="ongl">${(TITLES[stageOf(og)] || [])[1] || ''} · Ongoing order</span><b>${esc(og.customer.name.split(' ')[0])} · ${esc(ogTitle)}</b></span><span class="onggo">${ic('chev', 's')}</span></button>` : '';
+  return `${floater}<nav class="nav">${tabs.map(([k, l, i, n]) => k === 'emg' ? `<button class="navemg" data-act="sosStart" aria-label="Emergency"><span class="emgdot">${ic('shield', 'l')}</span>Emergency</button>` : `<button class="${k === 'live' && going && S.tab !== 'live' ? 'run ' : ''}${S.tab === k || (k === 'help' && false) ? 'on' : ''}" data-act="tab" data-v="${k}">${ic(i, 'l')}${n ? `<span class="badge">${n}</span>` : ''}${l}</button>`).join('')}</nav>`;
 }
 
 /* =========================================================
@@ -4611,7 +4623,7 @@ function learnTabBody(sku, tab) {
 /* no book button on Task details and Pick items (person's ask) */
 const fabHidden = () => false; /* 12 Dec: book button on every screen (person) */
 const fabHidden0 = () => { if (S.view !== 'task') return false; const t = T(); if (!t || !t.p) return false; const st = ui.viewStage || t.p.stage || 'details'; return st === 'details' || st === 'qc'; };
-const supportFab = () => fabHidden() ? '' : `<button class="supfab${S.view === 'tabs' ? '' : ' hi'}" data-act="learnOpen" data-v="sheet" aria-label="Learn about your order">${ic('book')}</button>`;
+const supportFab = () => fabHidden() ? '' : `<button class="supfab${S.view === 'tabs' ? (['home', 'payouts', 'profile'].includes(S.tab) && ongoingTask() ? ' og' : '') : ' hi'}" data-act="learnOpen" data-v="sheet" aria-label="Learn about your order">${ic('book')}</button>`;
 
 /* ---------- Learn about your order · new format (one card per topic) ---------- */
 const LN_PAL = ['#f4e4ea', '#f4e4ea', '#f4e4ea', '#f4e4ea'];
@@ -6370,6 +6382,10 @@ if (BOARD) {
       ['Ongoing', T('live')],
       ['Ongoing · return not done yet', app(['task', 'WG-1042', { status: 'completed' }], ['act', 'tab', { v: 'live' }]), 'No visit running, but items not handed back · stays under Ongoing'],
       ['Ongoing stays bold on other tabs', J('travel', ['act', 'tab', { v: 'profile' }]), 'A visit is running · Ongoing keeps its bold label and dot while she is on Profile'],
+      ['Ongoing order floater · Home', J('travel', ['act', 'tab', { v: 'home' }]), 'A visit is running · a burgundy floater sits above the bottom nav: step number · Ongoing order, then customer and the current step'],
+      ['Ongoing order floater · Payouts', J('travel', ['act', 'tab', { v: 'payouts' }]), 'Same floater on Payouts'],
+      ['Ongoing order floater · Profile', J('travel', ['act', 'tab', { v: 'profile' }]), 'Same floater on Profile'],
+      ['Tap the floater', J('travel', ['act', 'tab', { v: 'home' }], ['act', 'tab', { v: 'live' }]), 'Opens the ongoing order on the step she left (here Travel to customer)'],
       ['Payouts', T('payouts'), 'Blank for now'],
     ] },
     { id: 'R', title: 'New order notification', sub: 'A new scheduled order (not instant) is assigned: a notification drops in from the top on whatever screen she is on, with a tick to acknowledge it', screens: [
@@ -6656,7 +6672,7 @@ button,[data-act]{-webkit-touch-callout:none}
   const scl = () => (typeof SCALE === 'number' && SCALE) || 1;
   function barTop() {   /* top of the bottom bar on this screen, in phone pixels from the phone's top */
     const ph = phone.getBoundingClientRect(); let top = ph.bottom;
-    document.querySelectorAll('#app .foot, #app .nav, #app .livebar').forEach(el => { const r = el.getBoundingClientRect(); if (r.height && r.top < top) top = r.top; });
+    document.querySelectorAll('#app .foot, #app .nav, #app .livebar, #app .ongfloat').forEach(el => { const r = el.getBoundingClientRect(); if (r.height && r.top < top) top = r.top; });
     return (top - ph.top) / scl();
   }
   function place() {
